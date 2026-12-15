@@ -38,7 +38,7 @@ A big pan of lasagna with seven cheeses and a simple tomato sauce. The meat is o
 
 | Amount | Ingredient |
 |---|---|
-| 1 1/2 lb (680 g) | Italian sausage, ground beef, or a mix |
+| 1 1/2 lb (680 g) | hot Italian sausage, casings removed |
 | 1 large | white or yellow onion, finely minced |
 
 ### Noodles
@@ -50,7 +50,7 @@ A big pan of lasagna with seven cheeses and a simple tomato sauce. The meat is o
 ## Method
 
 1. **Simmer the sauce.** Put all the sauce ingredients in a large pot and simmer on low. Take out the bay leaves when it's done.
-2. **Brown the meat** (if using). Cook it with the onion in a skillet, drain off the fat, and stir it into the sauce.
+2. **Brown the sausage** (if using). Cook it with the onion in a skillet, breaking it up as it cooks. Drain off the fat and stir it into the sauce.
 3. **Cool the sauce completely** before you build the layers.
 4. **Mix the cheese.** Toss the six shredded cheeses together and set aside about 1 cup for the top. Stir the ricotta and parsley into the rest until evenly mixed.
 5. **Heat the oven** to 200 °C (400 °F). Grease a large roasting pan.
