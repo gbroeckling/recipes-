@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe Box</title>
+<meta name="description" content="Garry's recipes. Tap ingredients to check them off.">
+<meta name="theme-color" content="#faf6f0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;600&display=swap">
+<style>
+  :root { --page:#faf6f0; --card:#fff; --edge:#ece3d8; --ink:#2b2420; --soft:#7a6e66; --accent:#c4472a; --tint:#fbe9e3; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--page); color:var(--ink); font:400 1rem/1.5 Inter, system-ui, sans-serif; -webkit-text-size-adjust:100%; }
+  main { max-width:720px; margin:0 auto; padding:28px 16px 64px; }
+  h1, h2 { font-family:Fraunces, Georgia, serif; font-weight:700; line-height:1.2; margin:0; }
+  h1 { font-size:2rem; }
+  h2 { font-size:1.6rem; }
+  .sub { color:var(--soft); margin:6px 0 20px; }
+  #q { width:100%; font:inherit; color:inherit; background:var(--card); border:1px solid var(--edge); border-radius:12px; padding:13px 14px; }
+  #q::placeholder { color:var(--soft); }
+  #q:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  nav { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 24px; }
+  nav a { background:var(--card); border:1px solid var(--edge); border-radius:999px; padding:7px 13px; color:inherit; text-decoration:none; font-size:.94rem; }
+  .card { background:var(--card); border:1px solid var(--edge); border-radius:16px; padding:22px 20px 18px; margin:0 0 22px; scroll-margin-top:12px; }
+  .meta { color:var(--soft); font-size:.94rem; margin:4px 0 0; }
+  .about { margin:10px 0 0; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 0; }
+  .tags span { background:var(--tint); color:var(--accent); font-size:.8rem; font-weight:600; border-radius:999px; padding:4px 10px; }
+  h3 { color:var(--accent); font-size:.82rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; margin:22px 0 4px; }
+  label.ing { display:flex; gap:12px; align-items:flex-start; padding:10px 0; border-bottom:1px dashed var(--edge); cursor:pointer; }
+  label.ing input { appearance:none; flex:none; width:22px; height:22px; margin:1px 0 0 1px; border:2px solid var(--soft); border-radius:6px; background:var(--card); cursor:pointer; }
+  label.ing input:checked { border-color:var(--accent); background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; }
+  label.ing:has(input:checked) span { color:var(--soft); text-decoration:line-through; }
+  ol { margin:10px 0 0; padding-left:22px; }
+  ol li { margin:0 0 8px; padding-left:2px; }
+  .card p { margin:8px 0 0; }
+  .note { color:var(--soft); font-size:.94rem; }
+  .tip { background:var(--tint); border-radius:12px; padding:12px 14px; margin:18px 0 0; font-size:.94rem; }
+  .tip b:first-child { color:var(--accent); }
+  .tip ul { margin:6px 0 0; padding-left:20px; }
+  .foot { display:flex; justify-content:space-between; gap:16px; align-items:baseline; margin:16px 0 0; font-size:.88rem; color:var(--soft); }
+  .foot a { color:inherit; }
+  .foot button { margin-left:auto; background:none; border:0; padding:4px; font:inherit; color:var(--soft); text-decoration:underline; cursor:pointer; white-space:nowrap; }
+  #none { color:var(--soft); text-align:center; padding:32px 0; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Recipe Box</h1>
+  <p class="sub">Garry's recipes. Tap ingredients to check them off.</p>
+  <input id="q" type="search" placeholder="Search recipes or ingredients…" aria-label="Search recipes or ingredients" autocomplete="off">
+  <nav id="index" aria-label="Recipes"></nav>
+  <div id="list"></div>
+  <p id="none" hidden>No recipe matches that.</p>
+</main>
+<script>
+// Reads the index in README.md, then each recipe's Markdown file. A new recipe needs no change here.
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const inline = s => esc(s.trim())
+  .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+  .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|\W)\*(\S[^*]*)\*/g, "$1<i>$2</i>").replace(/`([^`]+)`/g, "$1");
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const text = async p => { const r = await fetch(p, { cache: "no-cache" }); if (!r.ok) throw new Error(r.status); return (await r.text()).replace(/\r/g, ""); };
+
+// Splits one recipe into its title, facts, and "##" sections (each with its "###" parts).
+function parse(md) {
+  const r = { title: "", about: "", facts: [], tags: [], sections: [] };
+  let sec = null, part = null;
+  for (const line of md.split("\n")) {
+    let m;
+    if ((m = line.match(/^# (.+)/))) r.title = m[1].trim();
+    else if ((m = line.match(/^## (.+)/))) { sec = { name: m[1].trim(), parts: [] }; r.sections.push(sec); part = { name: "", lines: [] }; sec.parts.push(part); }
+    else if ((m = line.match(/^### (.+)/)) && sec) { part = { name: m[1].trim(), lines: [] }; sec.parts.push(part); }
+    else if (sec) part.lines.push(line);
+    else if ((m = line.match(/^- \*\*(.+?):\*\*\s*(.*)/))) {
+      if (!m[2].trim()) continue;
+      if (/^tags$/i.test(m[1])) r.tags = m[2].split(",").map(t => cap(t.trim())).filter(Boolean);
+      else r.facts.push(/^time$/i.test(m[1]) ? m[2].trim() : m[1] + " " + m[2].trim());
+    } else if (line.trim() && r.title && !r.about) r.about = line.trim();
+  }
+  return r;
+}
+
+const rows = lines => lines.filter(l => /^\|/.test(l)).slice(2).map(l => l.split("|").slice(1, -1).map(c => c.trim()).filter(Boolean).join(" ")).filter(Boolean);
+const plain = lines => lines.join("\n").split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+
+function ingredients(sec, id, n) {
+  return sec.parts.map(p => {
+    const items = rows(p.lines), notes = p.lines.filter(l => /^>/.test(l)).map(l => l.replace(/^>\s?/, ""));
+    if (!items.length && !notes.length) return "";
+    return `<h3>${inline(p.name || "Ingredients")}</h3>` + items.map(t => `<label class="ing"><input type="checkbox" data-k="${id}:${n.i++}"><span>${inline(t)}</span></label>`).join("") +
+      (notes.length ? `<p class="note">${inline(notes.join(" "))}</p>` : "");
+  }).join("");
+}
+const steps = lines => { const o = []; for (const l of lines) { const m = l.match(/^\d+\.\s+(.*)/); if (m) o.push(m[1]); else if (l.trim() && o.length) o[o.length - 1] += " " + l.trim(); } return o; };
+
+function card(r, id) {
+  const n = { i: 0 }; let source = "";
+  let h = `<h2>${inline(r.title)}</h2>`;
+  if (r.facts.length) h += `<p class="meta">${r.facts.map(inline).join(" · ")}</p>`;
+  if (r.about) h += `<p class="about">${inline(r.about)}</p>`;
+  if (r.tags.length) h += `<div class="tags">${r.tags.map(t => `<span>${inline(t)}</span>`).join("")}</div>`;
+  for (const s of r.sections) {
+    const all = s.parts.flatMap(p => p.lines);
+    if (/^ingredients$/i.test(s.name)) h += ingredients(s, id, n);
+    else if (/^(method|directions|steps)$/i.test(s.name)) h += s.parts.map(p => { const o = steps(p.lines); return o.length ? `<h3>${inline(p.name || s.name)}</h3><ol>${o.map(x => `<li>${inline(x)}</li>`).join("")}</ol>` : ""; }).join("");
+    else if (/^(notes|tips?)$/i.test(s.name)) { const b = all.filter(l => /^- \S/.test(l)).map(l => inline(l.slice(2))); if (b.length) h += `<div class="tip"><b>${b.length > 1 ? "Tips:" : "Tip:"}</b>${b.length > 1 ? `<ul>${b.map(x => `<li>${x}</li>`).join("")}</ul>` : " " + b[0]}</div>`; }
+    else if (/^source$/i.test(s.name)) source = plain(all).map(inline).join(" ");
+    else h += `<h3>${inline(s.name)}</h3>` + plain(all).map(p => `<p>${inline(p.replace(/\n/g, " "))}</p>`).join("");
+  }
+  h += `<div class="foot"><span>${source}</span><button type="button">Clear checkmarks</button></div>`;
+  const el = document.createElement("article"); el.className = "card"; el.id = id; el.innerHTML = h;
+  const key = "recipe-box:" + id, boxes = [...el.querySelectorAll("input[type=checkbox]")];
+  let on = []; try { on = JSON.parse(localStorage.getItem(key)) || []; } catch {}
+  const save = () => { try { localStorage.setItem(key, JSON.stringify(boxes.filter(b => b.checked).map(b => b.dataset.k))); } catch {} };
+  for (const b of boxes) { b.checked = on.includes(b.dataset.k); b.addEventListener("change", save); }
+  el.querySelector(".foot button").addEventListener("click", () => { for (const b of boxes) b.checked = false; save(); });
+  el.dataset.find = el.textContent.toLowerCase();
+  return el;
+}
+
+(async () => {
+  const list = document.getElementById("list"), index = document.getElementById("index"), none = document.getElementById("none"), q = document.getElementById("q");
+  try {
+    const links = [...(await text("README.md")).split(/^## Index\s*$/m)[1].split(/^## /m)[0].matchAll(/^- \[([^\]]+)\]\(([^)]+\.md)\)/gm)].map(m => ({ name: m[1], path: m[2], id: m[2].split("/").pop().replace(/\.md$/, "") }));
+    const got = await Promise.all(links.map(l => text(l.path).then(md => card(parse(md), l.id), () => null)));
+    links.forEach((l, i) => {
+      if (!got[i]) return;
+      list.append(got[i]);
+      const a = document.createElement("a"); a.href = "#" + l.id; a.textContent = l.name; index.append(a); got[i].chip = a;
+    });
+  } catch { none.textContent = "The recipes didn't load. Check the connection and reload the page."; none.hidden = false; return; }
+  q.addEventListener("input", () => {
+    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean); let n = 0;
+    for (const c of list.children) { const hit = words.every(w => c.dataset.find.includes(w)); c.hidden = c.chip.hidden = !hit; n += hit; }
+    none.hidden = n > 0;
+  });
+  const go = () => { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); };
+  go(); document.fonts?.ready.then(go);
+})();
+</script>
+</body>
+</html>

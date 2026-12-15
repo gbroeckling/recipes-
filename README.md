@@ -2,6 +2,12 @@
 
 Garry's recipe collection. One Markdown file per recipe.
 
+## Cook from them
+
+**[Open the Recipe Box](https://gbroeckling.github.io/recipes-/)** to search the recipes and tick off ingredients as you go. On a phone, use the browser menu's Add to Home screen.
+
+The page (`index.html`) reads the index below and each recipe file, so a new recipe shows up there once it's in the index.
+
 ## Layout
 
 ```
