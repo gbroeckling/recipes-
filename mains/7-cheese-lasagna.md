@@ -44,6 +44,7 @@ A big pan of lasagna with seven cheeses, a long-simmered meat sauce and a layer 
 | 1 tsp | fish sauce **(new)** |
 | 1/2 cup (125 ml) | heavy cream or whole milk **(new)** |
 | 2 tbsp | olive oil **(new)** (only if not using bacon) |
+| about 1 cup (250 ml) | chicken broth, regular (not low-sodium), warmed, for brushing the noodles **(new)** |
 
 > No oregano or bay leaves? Use 1 1/2 tsp Italian seasoning instead of both.
 
@@ -92,7 +93,7 @@ A big pan of lasagna with seven cheeses, a long-simmered meat sauce and a layer 
 9. **Make the béchamel** **(new)**. Melt the butter, whisk in the flour and cook for 1–2 minutes without browning. Slowly whisk in the warm milk and simmer, whisking, until it coats a spoon. Season with nutmeg and salt. For a Mornay, take it off the heat and whisk in 1 cup of the shredded cheese mix.
 10. **Mix the cheese.** Toss the six shredded cheeses together and set aside about 1 cup for the top (plus 1 cup for the béchamel if making a Mornay). Stir the ricotta, parsley, eggs, lemon zest, nutmeg and pepper **(new)** into the rest until evenly mixed. Fold in any optional extras.
 11. **Heat the oven** to 200 °C (400 °F). Grease a large roasting pan.
-12. **Layer.** Cheese, then béchamel **(new)**, then sauce, then noodles. Scatter the crumbled bacon **(new)** over one or two of the middle layers. Season each layer with a light pinch of salt **(new)**. Repeat until the pan is full, and finish with a layer of sauce and the last of the béchamel. The cheese mix is stiff, so it's easiest to spread by hand.
+12. **Layer.** Cheese, then béchamel **(new)**, then sauce, then noodles. Scatter the crumbled bacon **(new)** over one or two of the middle layers. Brush each layer of noodles lightly with the warm chicken broth **(new)** before the next layer of cheese goes on. Use a pastry brush and just coat the surface, paying attention to the corners and edges. Don't pour it on, or the lasagna will go soupy. The broth seasons each layer and helps the no-boil noodles soften evenly. Repeat until the pan is full, and finish with a layer of sauce and the last of the béchamel. The cheese mix is stiff, so it's easiest to spread by hand.
 13. **Top** with the torn fresh mozzarella **(new)**, the cup of cheese you set aside, and the extra Parmesan **(new)** so the top browns well.
 14. **Bake.** Turn the oven down to 175 °C (350 °F). Cover the pan with foil **(new)** and bake for about 1 1/4 hours, then uncover and bake another 15–20 minutes **(new)**, until the noodles are tender and the top is browned with crispy edges.
 15. **Rest** **(new)** for 30–45 minutes before cutting, so the slices hold together instead of sliding apart.
