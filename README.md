@@ -11,6 +11,9 @@ _template.md   copy this to start a new recipe
 
 ## Index
 
+### Mains
+- [7 Cheese Lasagna](mains/7-cheese-lasagna.md)
+
 ### Sides
 - [Crispy Potato Pancakes (Latkes)](sides/potato-pancakes.md)
 
