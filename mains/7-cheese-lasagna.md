@@ -5,7 +5,7 @@ A big pan of lasagna with seven cheeses, a long-simmered meat sauce and a layer 
 > Anything marked **(new)** was added to make the lasagna richer. Cut whichever ones you don't want.
 
 - **Serves:** 10–12
-- **Time:** about 4 1/2 h (1 h prep, 3 1/2 h cooking), plus time for the sauce to cool
+- **Time:** about 4 1/2 h (1 h prep, 3 1/2 h cooking), plus time for the sauce to cool and 30–45 min resting
 - **Tags:** pasta, cheese, baked, make-ahead
 
 ## Ingredients
@@ -92,9 +92,10 @@ A big pan of lasagna with seven cheeses, a long-simmered meat sauce and a layer 
 9. **Make the béchamel** **(new)**. Melt the butter, whisk in the flour and cook for 1–2 minutes without browning. Slowly whisk in the warm milk and simmer, whisking, until it coats a spoon. Season with nutmeg and salt. For a Mornay, take it off the heat and whisk in 1 cup of the shredded cheese mix.
 10. **Mix the cheese.** Toss the six shredded cheeses together and set aside about 1 cup for the top (plus 1 cup for the béchamel if making a Mornay). Stir the ricotta, parsley, eggs, lemon zest, nutmeg and pepper **(new)** into the rest until evenly mixed. Fold in any optional extras.
 11. **Heat the oven** to 200 °C (400 °F). Grease a large roasting pan.
-12. **Layer.** Cheese, then béchamel **(new)**, then sauce, then noodles. Scatter the crumbled bacon **(new)** over one or two of the middle layers. Repeat until the pan is full, and finish with a layer of sauce and the last of the béchamel. The cheese mix is stiff, so it's easiest to spread by hand.
+12. **Layer.** Cheese, then béchamel **(new)**, then sauce, then noodles. Scatter the crumbled bacon **(new)** over one or two of the middle layers. Season each layer with a light pinch of salt **(new)**. Repeat until the pan is full, and finish with a layer of sauce and the last of the béchamel. The cheese mix is stiff, so it's easiest to spread by hand.
 13. **Top** with the torn fresh mozzarella **(new)**, the cup of cheese you set aside, and the extra Parmesan **(new)** so the top browns well.
-14. **Bake.** Turn the oven down to 175 °C (350 °F) and bake for about 1 1/2 hours, until the noodles are tender.
+14. **Bake.** Turn the oven down to 175 °C (350 °F). Cover the pan with foil **(new)** and bake for about 1 1/4 hours, then uncover and bake another 15–20 minutes **(new)**, until the noodles are tender and the top is browned with crispy edges.
+15. **Rest** **(new)** for 30–45 minutes before cutting, so the slices hold together instead of sliding apart.
 
 ## Notes
 
