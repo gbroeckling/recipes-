@@ -40,11 +40,10 @@ A big pan of lasagna with seven cheeses, a long-simmered meat sauce and a layer 
 | 2 | bay leaves |
 | 2 cloves | garlic, minced |
 | 1 cup (250 ml) | dry red wine **(new)** |
-| 2–3 fillets | anchovies **(new)** |
 | 1 piece | Parmesan rind **(new)** |
 | 1 tsp | fish sauce **(new)** |
 | 1/2 cup (125 ml) | heavy cream or whole milk **(new)** |
-| 2 tbsp | olive oil **(new)** (skip if using pancetta) |
+| 2 tbsp | olive oil **(new)** (only if not using bacon) |
 
 > No oregano or bay leaves? Use 1 1/2 tsp Italian seasoning instead of both.
 
@@ -54,7 +53,7 @@ A big pan of lasagna with seven cheeses, a long-simmered meat sauce and a layer 
 |---|---|
 | 3/4 lb (340 g) | hot Italian sausage, casings removed |
 | 3/4 lb (340 g) | ground beef, or a mix of beef and pork **(new)** (or use all sausage, 1 1/2 lb) |
-| 4 oz (115 g) | pancetta or guanciale, finely diced **(new)** |
+| 1 lb (450 g) | bacon, chopped **(new)** |
 | 1 large | white or yellow onion, finely minced |
 
 ### Béchamel (new)
@@ -79,13 +78,12 @@ A big pan of lasagna with seven cheeses, a long-simmered meat sauce and a layer 
 - 1 head roasted garlic, mashed into the ricotta mix
 - 1 lb (450 g) mushrooms, sliced and sautéed until browned
 - 1 lb (450 g) spinach, wilted and squeezed very dry
-- 1 lb (450 g) bacon, cooked crisp and crumbled, scattered over one or two middle layers (cut the pancetta if using it, or the whole pan gets too salty and smoky)
 
 ## Method
 
-1. **Render the pancetta** (new). Cook it in a large pot over medium heat until crisp and the fat has run out. If you're not using pancetta, heat the olive oil instead.
+1. **Cook the bacon** (new). Cook it in a large pot over medium heat until crisp and the fat has run out. Lift the bacon out, crumble it and set aside for the layers, leaving the fat in the pot. If you're not using bacon, heat the olive oil instead.
 2. **Brown the meat hard** (if using). Add the sausage and beef in batches and let them sit until they get a dark crust before breaking them up. Leave the fat in, and only spoon some off if there's a pool of it. Take the meat out and set aside.
-3. **Cook the onion and garlic** in the fat until soft. Add the anchovies **(new)** and stir until they melt away.
+3. **Cook the onion and garlic** in the fat until soft.
 4. **Fry the tomato paste** **(new)** in the fat for a few minutes, stirring, until it turns brick-red.
 5. **Deglaze with the wine** **(new)**, scraping up the brown bits, and let it reduce until almost gone.
 6. **Simmer the sauce.** Add the tomato sauce, diced tomatoes, oregano, bay leaves, Parmesan rind **(new)** and the meat. Simmer uncovered on low for at least 1 1/2–2 hours **(new)**, stirring now and then, until thick. A thick sauce keeps the lasagna from going soupy.
@@ -94,7 +92,7 @@ A big pan of lasagna with seven cheeses, a long-simmered meat sauce and a layer 
 9. **Make the béchamel** **(new)**. Melt the butter, whisk in the flour and cook for 1–2 minutes without browning. Slowly whisk in the warm milk and simmer, whisking, until it coats a spoon. Season with nutmeg and salt. For a Mornay, take it off the heat and whisk in 1 cup of the shredded cheese mix.
 10. **Mix the cheese.** Toss the six shredded cheeses together and set aside about 1 cup for the top (plus 1 cup for the béchamel if making a Mornay). Stir the ricotta, parsley, eggs, lemon zest, nutmeg and pepper **(new)** into the rest until evenly mixed. Fold in any optional extras.
 11. **Heat the oven** to 200 °C (400 °F). Grease a large roasting pan.
-12. **Layer.** Cheese, then béchamel **(new)**, then sauce, then noodles. Repeat until the pan is full, and finish with a layer of sauce and the last of the béchamel. The cheese mix is stiff, so it's easiest to spread by hand.
+12. **Layer.** Cheese, then béchamel **(new)**, then sauce, then noodles. Scatter the crumbled bacon **(new)** over one or two of the middle layers. Repeat until the pan is full, and finish with a layer of sauce and the last of the béchamel. The cheese mix is stiff, so it's easiest to spread by hand.
 13. **Top** with the torn fresh mozzarella **(new)**, the cup of cheese you set aside, and the extra Parmesan **(new)** so the top browns well.
 14. **Bake.** Turn the oven down to 175 °C (350 °F) and bake for about 1 1/2 hours, until the noodles are tender.
 
@@ -102,7 +100,7 @@ A big pan of lasagna with seven cheeses, a long-simmered meat sauce and a layer 
 
 - Make the sauce the day before, or freeze it. Leave plenty of time for it to thaw.
 - Three packages is what the original calls for, and it's a lot of noodles. Open them one at a time.
-- Nobody will taste the anchovies or fish sauce on their own. They just add depth.
+- Nobody will taste the fish sauce on its own. It just adds depth.
 
 ## Source
 
