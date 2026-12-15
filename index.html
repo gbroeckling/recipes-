@@ -16,6 +16,7 @@
   :root { --page:#faf6f0; --card:#fff; --edge:#ece3d8; --ink:#2b2420; --soft:#7a6e66; --accent:#c4472a; --tint:#fbe9e3; }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
+  a { color:var(--accent); }
   body { margin:0; background:var(--page); color:var(--ink); font:400 1rem/1.5 Inter, system-ui, sans-serif; -webkit-text-size-adjust:100%; }
   main { max-width:720px; margin:0 auto; padding:28px 16px 64px; }
   h1, h2 { font-family:Fraunces, Georgia, serif; font-weight:700; line-height:1.2; margin:0; }
@@ -47,6 +48,9 @@
   .foot { display:flex; justify-content:space-between; gap:16px; align-items:baseline; margin:16px 0 0; font-size:.88rem; color:var(--soft); }
   .foot a { color:inherit; }
   .foot button { margin-left:auto; background:none; border:0; padding:4px; font:inherit; color:var(--soft); text-decoration:underline; cursor:pointer; white-space:nowrap; }
+  #install { margin:0 0 20px; }
+  #install button { width:100%; font:inherit; font-weight:600; color:#fff; background:var(--accent); border:0; border-radius:12px; padding:13px 14px; cursor:pointer; }
+  #install p { background:var(--tint); border-radius:12px; padding:12px 14px; margin:10px 0 0; font-size:.94rem; }
   #none { color:var(--soft); text-align:center; padding:32px 0; }
   [hidden] { display:none !important; }
 </style>
@@ -55,6 +59,7 @@
 <main>
   <h1>Recipe Box</h1>
   <p class="sub">Garry's recipes. Tap ingredients to check them off.</p>
+  <div id="install" hidden><button type="button">Put Recipe Box on my Home screen</button><p hidden></p></div>
   <input id="q" type="search" placeholder="Search recipes or ingredients…" aria-label="Search recipes or ingredients" autocomplete="off">
   <nav id="index" aria-label="Recipes"></nav>
   <div id="list"></div>
@@ -124,6 +129,21 @@ function card(r, id) {
   el.querySelector(".foot button").addEventListener("click", () => { for (const b of boxes) b.checked = false; save(); });
   el.dataset.find = el.textContent.toLowerCase();
   return el;
+}
+
+// Phones only, and not once it's installed: the browser's own install box if it offers one, else where to find it.
+{
+  const box = document.getElementById("install"), button = box.querySelector("button"), how = box.querySelector("p"), ua = navigator.userAgent;
+  const android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua); let ask = null;
+  if ((android || ios) && !matchMedia("(display-mode: standalone)").matches && !navigator.standalone) box.hidden = false;
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); ask = e; how.hidden = true; });
+  addEventListener("appinstalled", () => { box.hidden = true; });
+  button.addEventListener("click", async () => {
+    if (ask) { const a = ask; ask = null; a.prompt(); await a.userChoice; return; }
+    how.innerHTML = ios ? "In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>."
+      : "In Chrome, tap <b>⋮</b> at the top right, then <b>Install and create shortcut</b>, then <b>Install</b>. Don't see it? You're in another app's browser: <a href=\"intent://" + location.host + location.pathname + "#Intent;scheme=https;package=com.android.chrome;end\">open this page in Chrome</a> first.";
+    how.hidden = false;
+  });
 }
 
 (async () => {
