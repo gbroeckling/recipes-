@@ -140,7 +140,7 @@ function card(r, id) {
   addEventListener("appinstalled", () => { box.hidden = true; });
   button.addEventListener("click", async () => {
     if (ask) { const a = ask; ask = null; a.prompt(); await a.userChoice; return; }
-    how.innerHTML = ios ? "In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>."
+    how.innerHTML = ios ? "In Safari, tap the page menu in the address bar, then <b>Share</b> (or the Share button, if you see one). Scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b>."
       : "In Chrome, tap <b>⋮</b> at the top right, then <b>Install and create shortcut</b>, then <b>Install</b>. Don't see it? You're in another app's browser: <a href=\"intent://" + location.host + location.pathname + "#Intent;scheme=https;package=com.android.chrome;end\">open this page in Chrome</a> first.";
     how.hidden = false;
   });
