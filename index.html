@@ -93,7 +93,8 @@ function parse(md) {
   return r;
 }
 
-const rows = lines => lines.filter(l => /^\|/.test(l)).slice(2).map(l => l.split("|").slice(1, -1).map(c => c.trim()).filter(Boolean).join(" ")).filter(Boolean);
+// Ingredients come as table rows (the first two lines are its heading) or as "- " bullets.
+const rows = lines => { const out = []; let n = 0; for (const l of lines) { let m; if (/^\|/.test(l)) { if (++n > 2) out.push(l.split("|").slice(1, -1).map(c => c.trim()).filter(Boolean).join(" ")); } else { n = 0; if ((m = l.match(/^[-*] (.+)/))) out.push(m[1]); } } return out.filter(Boolean); };
 const plain = lines => lines.join("\n").split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
 
 function ingredients(sec, id, n) {
