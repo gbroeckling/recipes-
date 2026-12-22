@@ -19,6 +19,7 @@ _template.md   copy this to start a new recipe
 
 ### Mains
 - [7 Cheese Lasagna](mains/7-cheese-lasagna.md)
+- [2 Pan Lasagna](mains/2-pan-lasagna.md)
 
 ### Sides
 - [Crispy Potato Pancakes (Latkes)](sides/potato-pancakes.md)
