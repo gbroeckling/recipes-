@@ -2,81 +2,334 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Recipe Box</title>
-<meta name="description" content="Garry's recipes. Tap ingredients to check them off.">
+<meta name="description" content="Garry's recipes: browse the index, tick off ingredients, and cook step by step with timers.">
 <meta name="theme-color" content="#faf6f0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;600&display=swap">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root { --page:#faf6f0; --card:#fff; --edge:#ece3d8; --ink:#2b2420; --soft:#7a6e66; --accent:#c4472a; --tint:#fbe9e3; }
-  * { box-sizing:border-box; }
+  /* Fonts live in the repo (fonts/, SIL Open Font License) so the page looks the same with no internet. */
+  @font-face { font-family:Fraunces; src:url(fonts/fraunces.woff2) format("woff2"); font-weight:400 700; font-style:normal; font-display:swap; }
+  @font-face { font-family:Fraunces; src:url(fonts/fraunces-italic.woff2) format("woff2"); font-weight:400 700; font-style:italic; font-display:swap; }
+  @font-face { font-family:Inter; src:url(fonts/inter.woff2) format("woff2"); font-weight:400 700; font-display:swap; }
+
+  :root {
+    --page:#faf6f0; --paper:#fffdf9; --card:#fff; --edge:#ece3d8; --edge2:#e2d6c7; --ink:#2b2420; --soft:#7a6e66; --faint:#a3978d;
+    --accent:#c4472a; --accent2:#a83a20; --tint:#fbe9e3; --sage:#5f7a52; --sagetint:#e8efe2;
+    --shadow:0 1px 2px rgba(60,40,20,.05), 0 6px 20px rgba(60,40,20,.06);
+    --serif:Fraunces, Georgia, "Times New Roman", serif; --sans:Inter, "Segoe UI", system-ui, sans-serif;
+    --r:16px; --bar:64px;
+  }
+  html[data-size="1"] { font-size:112.5%; }
+  html[data-size="2"] { font-size:128%; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--page); color:var(--ink); font:400 1rem/1.55 var(--sans); -webkit-text-size-adjust:100%; }
   a { color:var(--accent); }
-  body { margin:0; background:var(--page); color:var(--ink); font:400 1rem/1.5 Inter, system-ui, sans-serif; -webkit-text-size-adjust:100%; }
-  main { max-width:720px; margin:0 auto; padding:28px 16px 64px; }
-  h1, h2 { font-family:Fraunces, Georgia, serif; font-weight:700; line-height:1.2; margin:0; }
-  h1 { font-size:2rem; }
-  h2 { font-size:1.6rem; }
-  .sub { color:var(--soft); margin:6px 0 20px; }
-  #q { width:100%; font:inherit; color:inherit; background:var(--card); border:1px solid var(--edge); border-radius:12px; padding:13px 14px; }
-  #q::placeholder { color:var(--soft); }
-  #q:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-  nav { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 24px; }
-  nav a { background:var(--card); border:1px solid var(--edge); border-radius:999px; padding:7px 13px; color:inherit; text-decoration:none; font-size:.94rem; }
-  .card { background:var(--card); border:1px solid var(--edge); border-radius:16px; padding:22px 20px 18px; margin:0 0 22px; scroll-margin-top:12px; }
-  .meta { color:var(--soft); font-size:.94rem; margin:4px 0 0; }
-  .about { margin:10px 0 0; }
-  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 0; }
-  .tags span { background:var(--tint); color:var(--accent); font-size:.8rem; font-weight:600; border-radius:999px; padding:4px 10px; }
-  h3 { color:var(--accent); font-size:.82rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; margin:22px 0 4px; }
-  label.ing { display:flex; gap:12px; align-items:flex-start; padding:10px 0; border-bottom:1px dashed var(--edge); cursor:pointer; }
-  label.ing input { appearance:none; flex:none; width:22px; height:22px; margin:1px 0 0 1px; border:2px solid var(--soft); border-radius:6px; background:var(--card); cursor:pointer; }
-  label.ing input:checked { border-color:var(--accent); background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; }
-  label.ing:has(input:checked) span { color:var(--soft); text-decoration:line-through; }
-  ol { margin:10px 0 0; padding-left:22px; }
-  ol li { margin:0 0 8px; padding-left:2px; }
-  .card p { margin:8px 0 0; }
-  .note { color:var(--soft); font-size:.94rem; }
-  .tip { background:var(--tint); border-radius:12px; padding:12px 14px; margin:18px 0 0; font-size:.94rem; }
-  .tip b:first-child { color:var(--accent); }
-  .tip ul { margin:6px 0 0; padding-left:20px; }
-  .foot { display:flex; justify-content:space-between; gap:16px; align-items:baseline; margin:16px 0 0; font-size:.88rem; color:var(--soft); }
-  .foot a { color:inherit; }
-  .foot button { margin-left:auto; background:none; border:0; padding:4px; font:inherit; color:var(--soft); text-decoration:underline; cursor:pointer; white-space:nowrap; }
-  #install { margin:0 0 20px; }
-  #install button { width:100%; font:inherit; font-weight:600; color:#fff; background:var(--accent); border:0; border-radius:12px; padding:13px 14px; cursor:pointer; }
-  #install p { background:var(--tint); border-radius:12px; padding:12px 14px; margin:10px 0 0; font-size:.94rem; }
-  #none { color:var(--soft); text-align:center; padding:32px 0; }
+  button { font:inherit; color:inherit; cursor:pointer; touch-action:manipulation; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
   [hidden] { display:none !important; }
+  h1, h2, .serif { font-family:var(--serif); font-weight:650; letter-spacing:-.01em; line-height:1.15; margin:0; font-optical-sizing:auto; }
+  svg.i { width:1.15em; height:1.15em; flex:none; vertical-align:-.2em; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+
+  /* ---------- top bar ---------- */
+  .bar { position:sticky; top:0; z-index:20; height:var(--bar); display:flex; align-items:center; gap:10px; padding:0 max(16px, env(safe-area-inset-left)); background:rgba(250,246,240,.88); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid transparent; transition:border-color .2s; }
+  .bar.lined { border-bottom-color:var(--edge); }
+  .bar .title { flex:1; min-width:0; font-family:var(--serif); font-weight:650; font-size:1.2rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; opacity:0; transition:opacity .2s; }
+  .bar.lined .title, .bar .title.always { opacity:1; }
+  .ib { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-width:44px; height:44px; padding:0 12px; border:1px solid var(--edge); border-radius:999px; background:var(--card); font-size:.95rem; font-weight:550; white-space:nowrap; }
+  .ib:hover { border-color:var(--edge2); }
+  .ib.plain { border-color:transparent; background:none; }
+  a.ib { text-decoration:none; color:inherit; }
+  a.ib.go { color:#fff; }
+  .ib.on { color:var(--accent); }
+  .ib.on svg.i { fill:var(--accent); }
+  .ib.go { background:var(--accent); border-color:var(--accent); color:#fff; padding:0 18px; }
+  .ib.go:hover { background:var(--accent2); }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 max(18px, env(safe-area-inset-left)) 96px; }
+
+  /* ---------- home ---------- */
+  .hello { padding:26px 0 6px; display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  .hello h1 { font-size:2.6rem; }
+  .hello p { margin:6px 0 0; color:var(--soft); }
+  .search { position:relative; margin:18px 0 6px; }
+  .search svg.i { position:absolute; left:16px; top:50%; transform:translateY(-50%); color:var(--soft); width:1.25em; height:1.25em; }
+  #q { width:100%; font:inherit; font-size:1.08rem; color:inherit; background:var(--card); border:1px solid var(--edge); border-radius:14px; padding:15px 16px 15px 48px; box-shadow:var(--shadow); -webkit-appearance:none; }
+  #q::placeholder { color:var(--faint); }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 0; }
+  .chip { display:inline-flex; align-items:center; gap:6px; height:38px; padding:0 14px; border-radius:999px; border:1px solid var(--edge); background:var(--card); font-size:.92rem; font-weight:550; }
+  .chip.on { background:var(--ink); border-color:var(--ink); color:#fff; }
+  .chip .n { color:var(--faint); font-weight:500; }
+  .chip.on .n { color:rgba(255,255,255,.65); }
+  .sect { margin:34px 0 0; }
+  .sect > h2 { font-size:1.45rem; margin:0 0 14px; display:flex; align-items:baseline; gap:12px; }
+  .sect > h2 small { font:500 .9rem var(--sans); color:var(--soft); }
+
+  .resume { display:flex; align-items:center; gap:18px; margin:22px 0 0; padding:18px 20px; border-radius:var(--r); background:var(--ink); color:#fff; text-decoration:none; box-shadow:var(--shadow); }
+  .resume .k { font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; color:#f3b9a8; font-weight:650; }
+  .resume .t { font-family:var(--serif); font-size:1.5rem; font-weight:650; line-height:1.2; }
+  .resume .s { color:rgba(255,255,255,.72); font-size:.95rem; margin-top:2px; }
+  .resume .ib { margin-left:auto; background:var(--accent); border-color:var(--accent); color:#fff; padding:0 20px; height:50px; }
+
+  .shelf { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:14px; }
+  .tile { position:relative; display:flex; flex-direction:column; min-height:170px; padding:18px; border-radius:var(--r); background:var(--card); border:1px solid var(--edge); box-shadow:var(--shadow); color:inherit; text-decoration:none; overflow:hidden; transition:transform .15s, box-shadow .15s; }
+  .tile:hover { transform:translateY(-2px); box-shadow:0 2px 4px rgba(60,40,20,.06), 0 12px 28px rgba(60,40,20,.1); }
+  .tile .mono { position:absolute; right:-6px; bottom:-34px; font:italic 700 8.5rem/1 var(--serif); color:var(--c, var(--accent)); opacity:.11; pointer-events:none; }
+  .tile .cat { font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; font-weight:650; color:var(--c, var(--accent)); }
+  .tile .t { font-family:var(--serif); font-size:1.35rem; font-weight:650; line-height:1.2; margin:6px 0 6px; }
+  .tile .a { color:var(--soft); font-size:.92rem; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .tile .m { margin-top:auto; padding-top:12px; display:flex; gap:14px; color:var(--soft); font-size:.86rem; }
+  .tile .heart { position:absolute; top:12px; right:12px; color:var(--accent); }
+  .tile .heart svg.i { fill:var(--accent); }
+
+  .courses { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:12px; }
+  .course { display:flex; flex-direction:column; gap:2px; padding:16px; border-radius:14px; background:var(--cbg, var(--tint)); color:var(--c, var(--accent)); text-align:left; border:0; }
+  .course b { font-family:var(--serif); font-size:1.25rem; font-weight:650; }
+  .course span { font-size:.86rem; opacity:.8; color:var(--ink); }
+  .course.on { outline:2px solid var(--c); outline-offset:2px; }
+  .course:disabled { opacity:.45; cursor:default; }
+
+  /* the book's contents: by course, or A to Z */
+  .toc-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 6px; }
+  .seg { display:inline-flex; padding:3px; border-radius:999px; background:#efe7dc; }
+  .seg button { border:0; background:none; height:36px; padding:0 14px; border-radius:999px; font-size:.9rem; font-weight:600; color:var(--soft); }
+  .seg button.on { background:var(--card); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .toc { display:grid; grid-template-columns:1fr auto; gap:0 18px; }
+  .toc-body { min-width:0; }
+  .group { margin:20px 0 0; scroll-margin-top:calc(var(--bar) + 10px); }
+  .group h3 { margin:0; padding:0 0 8px; border-bottom:2px solid var(--ink); font-family:var(--serif); font-size:1.2rem; font-weight:650; display:flex; justify-content:space-between; align-items:baseline; }
+  .group h3 small { font:500 .82rem var(--sans); color:var(--soft); }
+  .row { display:flex; align-items:center; gap:14px; padding:14px 4px; border-bottom:1px solid var(--edge); color:inherit; text-decoration:none; }
+  .row:hover { background:rgba(255,255,255,.6); }
+  .row .badge { flex:none; width:46px; height:46px; border-radius:12px; display:grid; place-items:center; background:var(--cbg, var(--tint)); color:var(--c, var(--accent)); font:italic 700 1.4rem var(--serif); }
+  .row .body { flex:1; min-width:0; }
+  .row .t { font-family:var(--serif); font-size:1.15rem; font-weight:600; line-height:1.25; display:flex; align-items:center; gap:8px; }
+  .row .t svg.i { color:var(--accent); fill:var(--accent); width:.9em; height:.9em; }
+  .row .a { color:var(--soft); font-size:.9rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .row .hit { color:var(--accent); font-size:.86rem; }
+  .row .hit mark { background:var(--tint); color:inherit; border-radius:3px; padding:0 2px; }
+  .row .m { flex:none; text-align:right; color:var(--soft); font-size:.86rem; line-height:1.35; }
+  .row .m b { display:block; color:var(--ink); font-weight:600; }
+  .rail { position:sticky; top:calc(var(--bar) + 12px); align-self:start; display:flex; flex-direction:column; gap:1px; padding:6px 0; }
+  .rail button { width:30px; height:24px; border:0; background:none; border-radius:6px; font-size:.78rem; font-weight:700; color:var(--ink); padding:0; }
+  .rail button:disabled { color:#d6cbbf; cursor:default; }
+  .rail button:not(:disabled):hover { background:var(--tint); color:var(--accent); }
+  .empty { padding:40px 0; color:var(--soft); text-align:center; }
+
+  /* ---------- recipe ---------- */
+  .hero { padding:22px 0 8px; max-width:820px; }
+  .hero .cat { font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; font-weight:650; color:var(--c, var(--accent)); }
+  .hero h1 { font-size:clamp(2.1rem, 4.2vw, 3.2rem); margin:8px 0 12px; }
+  .hero .about { font-size:1.12rem; color:#4a403a; margin:0; max-width:680px; }
+  .facts { display:flex; flex-wrap:wrap; gap:10px 26px; margin:18px 0 0; padding:14px 0; border-top:1px solid var(--edge); border-bottom:1px solid var(--edge); }
+  .fact { display:flex; align-items:center; gap:10px; }
+  .fact svg.i { color:var(--accent); width:1.35em; height:1.35em; }
+  .fact small { display:block; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--soft); font-weight:600; }
+  .fact b { font-weight:600; font-size:.98rem; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:14px 0 0; }
+  .tags button { border:0; background:var(--tint); color:var(--accent); font-size:.8rem; font-weight:650; border-radius:999px; padding:5px 11px; }
+  .callout { margin:16px 0 0; padding:14px 16px; border-radius:12px; background:var(--paper); border:1px dashed var(--edge2); color:#4a403a; font-size:.95rem; max-width:820px; }
+  .callout h4 { margin:0 0 4px; font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); }
+  .callout p { margin:4px 0 0; }
+  .new { display:inline-block; vertical-align:.12em; margin:0 2px; padding:1px 6px; border-radius:6px; background:var(--sagetint); color:var(--sage); font:700 .64rem/1.5 var(--sans); letter-spacing:.06em; text-transform:uppercase; }
+  .made { color:var(--sage); font-weight:600; font-size:.9rem; margin:12px 0 0; display:flex; align-items:center; gap:6px; }
+
+  .split { display:grid; grid-template-columns:minmax(300px, 400px) 1fr; gap:34px; margin:26px 0 0; align-items:start; }
+  .panel { background:var(--card); border:1px solid var(--edge); border-radius:var(--r); box-shadow:var(--shadow); }
+  .ingp { position:sticky; top:calc(var(--bar) + 12px); max-height:calc(100vh - var(--bar) - 24px); display:flex; flex-direction:column; }
+  .ingp .head { padding:16px 18px 12px; border-bottom:1px solid var(--edge); }
+  .ingp .head h2 { font-size:1.35rem; display:flex; justify-content:space-between; align-items:baseline; }
+  .ingp .head h2 small { font:500 .85rem var(--sans); color:var(--soft); }
+  .prog { height:4px; border-radius:4px; background:#f1ebe3; margin:10px 0 0; overflow:hidden; }
+  .prog i { display:block; height:100%; width:0; background:var(--sage); transition:width .25s; }
+  .scale { display:flex; align-items:center; gap:10px; margin:12px 0 0; font-size:.9rem; color:var(--soft); }
+  .scale .seg button { height:32px; padding:0 11px; }
+  .scaled-note { margin:8px 0 0; font-size:.82rem; color:var(--accent); }
+  .ingp .list { overflow:auto; padding:4px 18px 8px; overscroll-behavior:contain; }
+  h3.part { color:var(--accent); font-size:.76rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin:18px 0 2px; }
+  label.ing { display:flex; gap:12px; align-items:flex-start; padding:9px 0; border-bottom:1px dashed var(--edge); cursor:pointer; font-size:.98rem; line-height:1.4; }
+  label.ing:last-of-type { border-bottom:0; }
+  label.ing input { appearance:none; -webkit-appearance:none; flex:none; width:24px; height:24px; margin:0; border:2px solid #c9bcae; border-radius:7px; background:var(--card); cursor:pointer; transition:background .12s, border-color .12s; }
+  label.ing input:checked { border-color:var(--sage); background:var(--sage) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; }
+  label.ing .amt { font-weight:650; }
+  label.ing:has(input:checked) .tx { color:var(--faint); text-decoration:line-through; text-decoration-color:var(--edge2); }
+  label.ing.flash { animation:flash 1.2s; }
+  @keyframes flash { 0%,40% { background:var(--tint); } 100% { background:transparent; } }
+  .ingp .note { color:var(--soft); font-size:.88rem; margin:8px 0 4px; padding:8px 10px; background:var(--paper); border-radius:8px; }
+  .ingp .foot { padding:10px 18px; border-top:1px solid var(--edge); display:flex; justify-content:space-between; align-items:center; }
+  .linkbtn { border:0; background:none; padding:6px 0; color:var(--soft); text-decoration:underline; font-size:.9rem; }
+
+  .method h2 { font-size:1.6rem; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .method h3.part { margin:22px 0 8px; }
+  .steps { list-style:none; margin:14px 0 0; padding:0; counter-reset:s; }
+  .step { position:relative; display:grid; grid-template-columns:48px 1fr; gap:14px; padding:16px 14px 16px 8px; margin:0 0 4px; border-radius:14px; cursor:pointer; transition:background .15s, opacity .15s; }
+  .step:hover { background:rgba(255,255,255,.65); }
+  .step .num { width:40px; height:40px; border-radius:50%; border:2px solid var(--edge2); display:grid; place-items:center; font:650 1rem var(--serif); color:var(--soft); background:var(--page); transition:all .15s; }
+  .step .name { display:block; font-family:var(--serif); font-weight:650; font-size:1.15rem; line-height:1.25; margin:7px 0 4px; }
+  .step .tx { font-size:1.04rem; line-height:1.6; }
+  .step.now { background:var(--card); box-shadow:var(--shadow); }
+  .step.now .num { border-color:var(--accent); background:var(--accent); color:#fff; }
+  .step.done { opacity:.5; }
+  .step.done .num { border-color:var(--sage); background:var(--sage); color:#fff; font-size:0; }
+  .step.done .num::after { content:""; width:16px; height:16px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; }
+  .ref { border-bottom:2px dotted rgba(196,71,42,.45); cursor:help; }
+  .ref:hover { background:var(--tint); }
+  .timers-in { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 0; }
+  .tchip { display:inline-flex; align-items:center; gap:7px; height:36px; padding:0 13px; border-radius:999px; border:1.5px solid var(--accent); background:var(--card); color:var(--accent); font-size:.9rem; font-weight:650; }
+  .tchip:hover { background:var(--tint); }
+  .tips { margin:28px 0 0; padding:18px 20px; border-radius:var(--r); background:var(--tint); }
+  .tips h2 { font-size:1.2rem; color:var(--accent2); margin:0 0 6px; }
+  .tips ul { margin:0; padding-left:20px; }
+  .tips li { margin:6px 0; }
+  .other { margin:24px 0 0; }
+  .other h2 { font-size:1.2rem; margin:0 0 6px; }
+  .source { margin:26px 0 0; padding:14px 0 0; border-top:1px solid var(--edge); color:var(--soft); font-size:.9rem; }
+  .source a { color:inherit; }
+  .pop { position:fixed; z-index:60; max-width:300px; padding:10px 13px; border-radius:12px; background:var(--ink); color:#fff; font-size:.92rem; line-height:1.4; box-shadow:0 8px 30px rgba(0,0,0,.25); pointer-events:none; }
+  .pop div + div { margin-top:4px; padding-top:4px; border-top:1px solid rgba(255,255,255,.15); }
+  .pop small { color:#f3b9a8; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; }
+
+  /* ---------- cook mode ---------- */
+  #cook { position:fixed; inset:0; z-index:40; background:var(--paper); display:flex; flex-direction:column; }
+  #cook .top { display:flex; align-items:center; gap:12px; padding:12px max(16px, env(safe-area-inset-left)) 8px; }
+  #cook .top .t { flex:1; min-width:0; }
+  #cook .top .t b { display:block; font-family:var(--serif); font-size:1.15rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #cook .top .t span { color:var(--soft); font-size:.88rem; }
+  .ticks { display:flex; gap:4px; padding:0 max(16px, env(safe-area-inset-left)); }
+  .ticks button { flex:1; height:22px; border:0; padding:9px 0; background:none; }
+  .ticks button i { display:block; height:4px; border-radius:4px; background:#e9e0d4; }
+  .ticks button.done i { background:var(--sage); }
+  .ticks button.now i { background:var(--accent); }
+  .cbody { flex:1; min-height:0; display:grid; grid-template-columns:minmax(260px, 34%) 1fr; }
+  .cside { overflow:auto; padding:18px 22px 24px max(22px, env(safe-area-inset-left)); border-right:1px solid var(--edge); background:var(--page); }
+  .cside h4 { margin:0 0 6px; font-size:.76rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); }
+  .cside .none { color:var(--soft); font-size:.95rem; }
+  .cside label.ing { font-size:1.06rem; }
+  .cside details { margin:22px 0 0; }
+  .cside summary { cursor:pointer; color:var(--soft); font-weight:600; font-size:.92rem; padding:6px 0; }
+  .cmain { overflow:auto; padding:28px clamp(22px, 5vw, 70px) 30px; display:flex; flex-direction:column; }
+  .cmain .k { font-size:.85rem; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--accent); }
+  .cmain h2 { font-size:clamp(1.8rem, 3.4vw, 2.6rem); margin:8px 0 16px; }
+  .cmain .tx { font-size:clamp(1.3rem, 2.3vw, 1.75rem); line-height:1.55; max-width:42em; }
+  .cmain .timers-in { margin-top:22px; }
+  .cmain .tchip { height:52px; padding:0 20px; font-size:1.1rem; }
+  .cmain .fin { margin:auto 0; text-align:center; }
+  .cmain .fin h2 { font-size:2.6rem; }
+  .cmain .fin p { color:var(--soft); font-size:1.15rem; }
+  .cmain .fin .ib { margin:8px 6px 0; height:52px; padding:0 22px; }
+  .cnav { display:flex; gap:12px; padding:12px max(16px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-bottom)); border-top:1px solid var(--edge); background:var(--paper); }
+  .cnav button { height:64px; border-radius:16px; font-size:1.15rem; font-weight:650; display:inline-flex; align-items:center; justify-content:center; gap:10px; }
+  .cnav .prev { flex:0 0 28%; border:1px solid var(--edge2); background:var(--card); }
+  .cnav .next { flex:1; border:0; background:var(--accent); color:#fff; }
+  .cnav .next:hover { background:var(--accent2); }
+  .cnav button:disabled { opacity:.35; cursor:default; }
+  /* the kitchen tablet keeps a round button in the bottom right corner */
+  @media (min-width:900px) { .cnav { padding-right:110px; } }
+  .slide-l { animation:sl .22s ease-out; } .slide-r { animation:sr .22s ease-out; }
+  @keyframes sl { from { opacity:0; transform:translateX(30px); } } @keyframes sr { from { opacity:0; transform:translateX(-30px); } }
+
+  /* ---------- timers dock ---------- */
+  #dock { position:fixed; left:max(14px, env(safe-area-inset-left)); bottom:max(14px, env(safe-area-inset-bottom)); z-index:70; display:flex; flex-direction:column-reverse; gap:8px; max-width:calc(100vw - 120px); }
+  body.cooking #dock { bottom:96px; }
+  .tm { display:flex; align-items:center; gap:10px; height:52px; padding:0 8px 0 16px; border-radius:999px; background:var(--ink); color:#fff; box-shadow:0 6px 24px rgba(0,0,0,.25); font-size:.95rem; }
+  .tm .lab { flex:1 1 auto; min-width:0; max-width:220px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:rgba(255,255,255,.75); }
+  .tm .left { flex:none; font:700 1.25rem var(--sans); font-variant-numeric:tabular-nums; min-width:4.2em; text-align:right; }
+  .tm button { flex:none; width:38px; height:38px; border-radius:50%; border:0; background:rgba(255,255,255,.12); color:#fff; display:grid; place-items:center; padding:0; }
+  .tm button.txt { width:auto; padding:0 10px; border-radius:999px; font-size:.82rem; font-weight:700; }
+  .tm.paused .left { opacity:.55; }
+  .tm.ring { background:var(--accent); animation:ring 1s infinite; }
+  .tm.ring .lab { color:#fff; }
+  @keyframes ring { 50% { transform:scale(1.04); box-shadow:0 0 0 10px rgba(196,71,42,.25); } }
+
+  #install { margin:18px 0 0; }
+  #install p { background:var(--tint); border-radius:12px; padding:12px 14px; margin:10px 0 0; font-size:.94rem; }
+  .offline { margin:14px 0 0; padding:10px 14px; border-radius:12px; background:#f3ede4; color:var(--soft); font-size:.9rem; }
+
+  @media (max-width:899px) {
+    .split { grid-template-columns:1fr; gap:22px; }
+    .ingp { position:static; max-height:none; }
+    .ingp .list { overflow:visible; }
+    .cbody { grid-template-columns:1fr; grid-template-rows:auto 1fr; }
+    .cside { border-right:0; border-bottom:1px solid var(--edge); max-height:34vh; padding:14px 18px; }
+    .cmain { padding:22px 20px; }
+    .rail { display:none; }
+    .toc { grid-template-columns:1fr; }
+  }
+  @media (max-width:560px) {
+    .hello h1 { font-size:2.1rem; }
+    .row .m { display:none; }
+    .resume { flex-wrap:wrap; }
+    .resume .ib { margin-left:0; width:100%; }
+    .bar .ib.hide-s span { display:none; }
+    .step { grid-template-columns:38px 1fr; gap:10px; padding:14px 8px 14px 4px; }
+    .step .num { width:34px; height:34px; }
+    .cnav .prev { flex-basis:30%; }
+  }
+  @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
 </style>
 </head>
 <body>
-<main>
-  <h1>Recipe Box</h1>
-  <p class="sub">Garry's recipes. Tap ingredients to check them off.</p>
-  <div id="install" hidden><button type="button">Put Recipe Box on my Home screen</button><p hidden></p></div>
-  <input id="q" type="search" placeholder="Search recipes or ingredients…" aria-label="Search recipes or ingredients" autocomplete="off">
-  <nav id="index" aria-label="Recipes"></nav>
-  <div id="list"></div>
-  <p id="none" hidden>No recipe matches that.</p>
-</main>
+<div id="app"></div>
+<div id="dock" aria-live="polite"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-9C1.3 7.6 3.4 4 7 4c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.7 3.6 4.2 7-2.2 4.6-9.2 9-9.2 9z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 010 6.8M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></symbol>
+  <symbol id="i-plate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 2.5h5M12 2.5V6"/></symbol>
+  <symbol id="i-aa" viewBox="0 0 24 24"><path d="M3 18l5-12 5 12M4.7 14h6.6M15 18l3.5-8 3.5 8M16 15.7h5"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+</svg>
 <script>
-// Reads the index in README.md, then each recipe's Markdown file. A new recipe needs no change here.
-const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+"use strict";
+// Recipe Box. Reads the index in README.md and each recipe's Markdown file, so a new recipe needs only its file
+// and an index line. Ticks, finished steps, favourites and timers are kept on this device.
+
+// ---------- small helpers ----------
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const icon = (n, cls = "i") => `<svg class="${cls}"><use href="#i-${n}"/></svg>`;
 const inline = s => esc(s.trim())
   .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+  .replace(/\*\*\(new\)\*\*|\(new\)/gi, '<span class="new">new</span>')
   .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|\W)\*(\S[^*]*)\*/g, "$1<i>$2</i>").replace(/`([^`]+)`/g, "$1");
+const plainText = s => s.replace(/\*\*|`/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1");
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
-const text = async p => { const r = await fetch(p, { cache: "no-cache" }); if (!r.ok) throw new Error(r.status); return (await r.text()).replace(/\r/g, ""); };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("recipe-box:" + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("recipe-box:" + k, JSON.stringify(v)); } catch {} },
+};
+let offline = false;
+// Each file is kept on the device too, so the book still opens with no signal.
+async function text(p) {
+  try {
+    const r = await fetch(p, { cache: "no-cache" }); if (!r.ok) throw new Error(r.status);
+    const t = (await r.text()).replace(/\r/g, ""); store.set("~file:" + p, t); return t;
+  } catch (e) { const t = store.get("~file:" + p, null); if (t != null) { offline = true; return t; } throw e; }
+}
 
-// Splits one recipe into its title, facts, and "##" sections (each with its "###" parts).
+// ---------- courses ----------
+const COURSE = {
+  breakfast: ["#b07a12", "#f7ecd2"], mains: ["#c4472a", "#fbe9e3"], sides: ["#5f7a52", "#e8efe2"],
+  desserts: ["#9a4a6e", "#f6e6ee"], baking: ["#9b6a3c", "#f3e8dc"], drinks: ["#2f7a80", "#dff0f0"],
+};
+const courseOf = name => COURSE[name.toLowerCase()] || ["#6b5d52", "#efe7dc"];
+const tint = c => `--c:${c[0]};--cbg:${c[1]}`;
+
+// ---------- reading a recipe ----------
 function parse(md) {
-  const r = { title: "", about: "", facts: [], tags: [], sections: [] };
+  const r = { title: "", about: "", intro: [], facts: {}, tags: [], sections: [] };
   let sec = null, part = null;
   for (const line of md.split("\n")) {
     let m;
@@ -87,85 +340,526 @@ function parse(md) {
     else if ((m = line.match(/^- \*\*(.+?):\*\*\s*(.*)/))) {
       if (!m[2].trim()) continue;
       if (/^tags$/i.test(m[1])) r.tags = m[2].split(",").map(t => cap(t.trim())).filter(Boolean);
-      else r.facts.push(/^time$/i.test(m[1]) ? m[2].trim() : m[1] + " " + m[2].trim());
-    } else if (line.trim() && r.title && !r.about) r.about = line.trim();
+      else r.facts[m[1].trim().toLowerCase()] = m[2].trim();
+    } else if (/^>/.test(line)) r.intro.push(line.replace(/^>\s?/, ""));
+    else if (line.trim() && r.title && !r.about) r.about = line.trim();
   }
   return r;
 }
-
-// Ingredients come as table rows (the first two lines are its heading) or as "- " bullets.
-const rows = lines => { const out = []; let n = 0; for (const l of lines) { let m; if (/^\|/.test(l)) { if (++n > 2) out.push(l.split("|").slice(1, -1).map(c => c.trim()).filter(Boolean).join(" ")); } else { n = 0; if ((m = l.match(/^[-*] (.+)/))) out.push(m[1]); } } return out.filter(Boolean); };
-const plain = lines => lines.join("\n").split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
-
-function ingredients(sec, id, n) {
+const QTY = String.raw`(?:about |zest of |juice of )?(?:\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?|[½¼¾⅓⅔])(?:\s*[–-]\s*(?:\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?))?`;
+const UNIT = String.raw`(?:cups?|tbsp|tsp|oz|lbs?|g|kg|ml|l|L|cloves?|heads?|large|medium|small|cans?|packages?|pieces?|pinch(?:es)?|bunch(?:es)?|sticks?|slices?)`;
+const BULLET = new RegExp(String.raw`^(${QTY}(?:\s+${UNIT}\b)?(?:\s*\([^)]*\))?)\s+(.+)$`);
+// Ingredient lines: table rows (amount | ingredient) or "- " bullets. Each gets the same tick key as before ("id:n").
+function ingredientParts(sec, id) {
+  let n = 0;
   return sec.parts.map(p => {
-    const items = rows(p.lines), notes = p.lines.filter(l => /^>/.test(l)).map(l => l.replace(/^>\s?/, ""));
-    if (!items.length && !notes.length) return "";
-    return `<h3>${inline(p.name || "Ingredients")}</h3>` + items.map(t => `<label class="ing"><input type="checkbox" data-k="${id}:${n.i++}"><span>${inline(t)}</span></label>`).join("") +
-      (notes.length ? `<p class="note">${inline(notes.join(" "))}</p>` : "");
-  }).join("");
+    const items = []; let row = 0;
+    for (const l of p.lines) {
+      let m;
+      if (/^\|/.test(l)) {
+        if (++row <= 2) continue;
+        const c = l.split("|").slice(1, -1).map(x => x.trim());
+        if (!c.some(Boolean)) continue;
+        items.push({ amt: c.length > 1 ? c[0] : "", name: (c.length > 1 ? c.slice(1) : c).filter(Boolean).join(" ") });
+      } else {
+        row = 0;
+        if ((m = l.match(/^[-*] (.+)/))) { const b = m[1].match(BULLET); items.push(b ? { amt: b[1], name: b[2] } : { amt: "", name: m[1] }); }
+      }
+    }
+    items.forEach(it => { it.k = id + ":" + n++; it.part = p.name || "Ingredients"; it.keys = keysOf(it.name); });
+    const notes = p.lines.filter(l => /^>/.test(l)).map(l => l.replace(/^>\s?/, ""));
+    return { name: p.name || "Ingredients", items, notes };
+  }).filter(p => p.items.length || p.notes.length);
 }
-const steps = lines => { const o = []; for (const l of lines) { const m = l.match(/^\d+\.\s+(.*)/); if (m) o.push(m[1]); else if (l.trim() && o.length) o[o.length - 1] += " " + l.trim(); } return o; };
-
-function card(r, id) {
-  const n = { i: 0 }; let source = "";
-  let h = `<h2>${inline(r.title)}</h2>`;
-  if (r.facts.length) h += `<p class="meta">${r.facts.map(inline).join(" · ")}</p>`;
-  if (r.about) h += `<p class="about">${inline(r.about)}</p>`;
-  if (r.tags.length) h += `<div class="tags">${r.tags.map(t => `<span>${inline(t)}</span>`).join("")}</div>`;
+function steps(lines) {
+  const o = [];
+  for (const l of lines) { const m = l.match(/^\d+\.\s+(.*)/); if (m) o.push(m[1]); else if (l.trim() && o.length) o[o.length - 1] += " " + l.trim(); }
+  return o.map(raw => {
+    let name = "", rest = raw; const m = raw.match(/^\*\*(.+?)\*\*\.?\s*(.*)$/);
+    if (m) { name = m[1].replace(/\.$/, ""); rest = m[2]; const nw = rest.match(/^(\*\*)?\(new\)(\*\*)?\.?\s*/i); if (nw) { name += " (new)"; rest = rest.slice(nw[0].length); } }
+    return { raw, name, rest, times: durations(plainText(raw)) };
+  });
+}
+function load(md, entry) {
+  const r = parse(md); r.id = entry.id; r.course = entry.course; r.parts = []; r.method = []; r.notes = []; r.other = []; r.source = "";
   for (const s of r.sections) {
     const all = s.parts.flatMap(p => p.lines);
-    if (/^ingredients$/i.test(s.name)) h += ingredients(s, id, n);
-    else if (/^(method|directions|steps)$/i.test(s.name)) h += s.parts.map(p => { const o = steps(p.lines); return o.length ? `<h3>${inline(p.name || s.name)}</h3><ol>${o.map(x => `<li>${inline(x)}</li>`).join("")}</ol>` : ""; }).join("");
-    else if (/^(notes|tips?)$/i.test(s.name)) { const b = all.filter(l => /^- \S/.test(l)).map(l => inline(l.slice(2))); if (b.length) h += `<div class="tip"><b>${b.length > 1 ? "Tips:" : "Tip:"}</b>${b.length > 1 ? `<ul>${b.map(x => `<li>${x}</li>`).join("")}</ul>` : " " + b[0]}</div>`; }
-    else if (/^source$/i.test(s.name)) source = plain(all).map(inline).join(" ");
-    else h += `<h3>${inline(s.name)}</h3>` + plain(all).map(p => `<p>${inline(p.replace(/\n/g, " "))}</p>`).join("");
+    if (/^ingredients$/i.test(s.name)) r.parts = ingredientParts(s, r.id);
+    else if (/^(method|directions|steps|instructions)$/i.test(s.name)) r.method = s.parts.map(p => ({ name: p.name, steps: steps(p.lines) })).filter(p => p.steps.length);
+    else if (/^(notes|tips?)$/i.test(s.name)) r.notes = all.filter(l => /^[-*] \S/.test(l)).map(l => l.slice(2));
+    else if (/^source$/i.test(s.name)) r.source = paras(all).join(" ");
+    else r.other.push({ name: s.name, paras: paras(all) });
   }
-  h += `<div class="foot"><span>${source}</span><button type="button">Clear checkmarks</button></div>`;
-  const el = document.createElement("article"); el.className = "card"; el.id = id; el.innerHTML = h;
-  const key = "recipe-box:" + id, boxes = [...el.querySelectorAll("input[type=checkbox]")];
-  let on = []; try { on = JSON.parse(localStorage.getItem(key)) || []; } catch {}
-  const save = () => { try { localStorage.setItem(key, JSON.stringify(boxes.filter(b => b.checked).map(b => b.dataset.k))); } catch {} };
-  for (const b of boxes) { b.checked = on.includes(b.dataset.k); b.addEventListener("change", save); }
-  el.querySelector(".foot button").addEventListener("click", () => { for (const b of boxes) b.checked = false; save(); });
-  el.dataset.find = el.textContent.toLowerCase();
-  return el;
+  r.items = r.parts.flatMap(p => p.items);
+  r.steps = r.method.flatMap(p => p.steps);
+  r.minutes = minutesOf(r.facts.time || "");
+  r.find = [r.title, r.about, r.tags.join(" "), r.course, ...r.items.map(i => i.name), ...r.steps.map(s => s.raw), ...r.notes].join(" ").toLowerCase().replace(/\*\*/g, "");
+  return r;
+}
+const paras = lines => lines.join("\n").split(/\n\s*\n/).map(p => p.trim().replace(/\n/g, " ")).filter(Boolean);
+function minutesOf(t) { const m = t.match(/(\d+(?:\s+\d\/\d)?|\d\/\d)\s*(h|hours?|min)/i); if (!m) return 0; const v = num(m[1]); return /^h/i.test(m[2]) ? v * 60 : v; }
+
+// ---------- amounts and scaling ----------
+const UNI = { "½": .5, "¼": .25, "¾": .75, "⅓": 1 / 3, "⅔": 2 / 3, "⅛": .125 };
+function num(s) { s = s.trim(); if (UNI[s]) return UNI[s]; let m; if ((m = s.match(/^(\d+)\s+(\d+)\/(\d+)$/))) return +m[1] + m[2] / m[3]; if ((m = s.match(/^(\d+)\/(\d+)$/))) return m[1] / m[2]; return parseFloat(s); }
+function frac(v) {
+  const w = Math.floor(v + 1e-9), r = v - w, F = [[0, ""], [1 / 8, "1/8"], [1 / 4, "1/4"], [1 / 3, "1/3"], [3 / 8, "3/8"], [1 / 2, "1/2"], [5 / 8, "5/8"], [2 / 3, "2/3"], [3 / 4, "3/4"], [7 / 8, "7/8"], [1, ""]];
+  let b = F[0]; for (const f of F) if (Math.abs(r - f[0]) < Math.abs(r - b[0])) b = f;
+  if (Math.abs(r - b[0]) > .04) return String(Math.round(v * 10) / 10);
+  const W = w + (b[0] === 1 ? 1 : 0); return b[1] ? (W ? W + " " + b[1] : b[1]) : String(W);
+}
+function fmt(v, after) {
+  if (/^\s*(g|ml)\b/.test(after)) return v >= 1000 ? String(Math.round(v / 100) / 10) + "\u0001" : String(v >= 20 ? Math.round(v / 5) * 5 : Math.round(v));
+  if (/^\s*(kg|l|L)\b/.test(after) || /\.\d/.test(String(v)) && !/^\s*(cups?|tbsp|tsp|oz|lbs?)\b/.test(after) && v > 10) return String(Math.round(v * 10) / 10);
+  return frac(v);
+}
+const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+const CONTAINER = /\b(cans?|packages?|tubs?|jars?|bottles?|bags?|tins?|boxe?s?|cartons?|packets?)\b/i;
+const NUMS = /(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?|[½¼¾⅓⅔⅛])(?=(\s*(?:oz|lb|g|kg|ml|l|L)\s+(?:cans?|packages?|tubs?|jars?|bottles?|bags?|tins?)\b)?)/g;
+function scaleSeg(s, f) {
+  return s.replace(NUMS, (m, n, cont, off, all) => cont ? m : /\./.test(n) ? String(Math.round(num(n) * f * 10) / 10) : fmt(num(n) * f, all.slice(off + m.length)))
+    .replace(/\u0001\s*g\b/g, " kg").replace(/\u0001\s*ml\b/g, " L")
+    .replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b(?=\s+\d)/gi, w => { const v = WORDS.indexOf(w.toLowerCase()) * f; return Number.isInteger(v) && v <= 12 ? WORDS[v] : fmt(v, ""); });
+}
+// The size of a can or a tub stays as it is: only how many of them changes.
+function scaleAmt(a, f) {
+  if (f === 1 || !a) return a;
+  const main = a.replace(/\([^)]*\)/g, " "), boxed = CONTAINER.test(main);
+  let out = a.replace(/\(([^)]*)\)|([^()]+)/g, (m, inner, outer) => inner != null ? (boxed || /\beach\b/i.test(inner) ? m : "(" + scaleSeg(inner, f) + ")") : scaleSeg(outer, f));
+  // "1 can" becomes "2 cans"
+  return out.replace(/^((?:about )?)(\d+(?:\s+\d+\/\d+)?|\d+\/\d+)\s+(cup|can|package|clove|head|piece|tub|jar|bottle|bag|stick|slice|bunch)\b(?!s)/i,
+    (m, pre, n, u) => num(n) > 1 ? `${pre}${n} ${u}${/ch$/i.test(u) ? "es" : "s"}` : m)
+    // "1 cups" and "one 16 oz tubs" go back to one
+    .replace(/^((?:about )?)(1|\d+\/\d+)\s+(cup|can|package|clove|head|piece|tub|jar|bottle|bag|stick|slice)s\b/i, "$1$2 $3")
+    .replace(/\bone (\d+ \w+ )(\w+?)s\b/i, "one $1$2")
+    // "2 cans (8 oz)": say the size is for each one
+    .replace(/^(\d[^(]*?\b(?:cans|packages|tubs|jars|bottles|bags|tins))\s*\(([^)]*)\)/i, (m, a, inner) => /\beach\b/i.test(inner) ? m : `${a} (${inner} each)`);
 }
 
-// Phones only, and not once it's installed: the browser's own install box if it offers one, else where to find it.
+// ---------- ingredient words in the steps ----------
+const DROP = /\b(finely|freshly|fresh|extra|large|small|medium|chopped|minced|shredded|grated|torn|sliced|warmed|regular|dried|white|yellow|heavy|whole|hot|dry|neutral|kosher|roasted|of|the|a|an|for|top|tops)\b/g;
+const STOP = new Set(["sauce", "mix", "cheese", "leaves", "seasoning", "powder", "meal", "juice", "zest", "rind", "paste", "extras"]);
+function keysOf(name) {
+  const base = plainText(name).replace(/\(new\)|\([^)]*\)/gi, " ").split(/,|;|\bfor\b/)[0].toLowerCase();
+  const out = new Set();
+  for (let alt of base.split(/\bor\b|\band\b/)) {
+    alt = alt.replace(DROP, " ").replace(/\s+/g, " ").trim(); if (alt.length < 3) continue;
+    out.add(alt); const w = alt.split(" "); if (w.length > 1 && !STOP.has(w[w.length - 1]) && w[w.length - 1].length > 2) out.add(w[w.length - 1]);
+  }
+  return [...out];
+}
+const stem = k => k.replace(/oes$/, "o").replace(/([^s])s$/, "$1");
+function refIndex(r) {
+  const map = new Map();
+  r.items.forEach((it, i) => it.keys.forEach(k => { const s = stem(k); if (!map.has(s)) map.set(s, []); if (!map.get(s).includes(i)) map.get(s).push(i); }));
+  const keys = [...map.keys()].sort((a, b) => b.length - a.length);
+  const re = keys.length ? new RegExp("\\b(" + keys.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")(?:e?s)?\\b", "gi") : null;
+  return { map, re };
+}
+// Wraps each ingredient word in a step so a tap shows how much; returns which ingredients the step uses.
+function markRefs(el, idx) {
+  const used = new Set(); if (!idx.re) return used;
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = []; while (walk.nextNode()) nodes.push(walk.currentNode);
+  for (const t of nodes) {
+    if (t.parentElement.closest("a,.new")) continue;
+    const s = t.nodeValue; idx.re.lastIndex = 0; let m, last = 0; const frag = document.createDocumentFragment(); let hit = false;
+    while ((m = idx.re.exec(s))) {
+      const list = idx.map.get(stem(m[1].toLowerCase())); if (!list) continue; hit = true;
+      frag.append(s.slice(last, m.index));
+      const sp = document.createElement("span"); sp.className = "ref"; sp.dataset.i = list.join(","); sp.textContent = m[0]; frag.append(sp);
+      list.forEach(i => used.add(i)); last = m.index + m[0].length;
+    }
+    if (hit) { frag.append(s.slice(last)); t.replaceWith(frag); }
+  }
+  return used;
+}
+
+// ---------- times in the steps ----------
+const DUR = /(\d+\s+\d\/\d|\d\/\d|\d+(?:\.\d+)?|[½¼¾])(?:\s*(?:–|-|to)\s*(\d+\s+\d\/\d|\d\/\d|\d+(?:\.\d+)?))?\s*(hours?|hrs?|h|minutes?|mins?|min|seconds?|secs?)\b/gi;
+function durations(t) {
+  const out = []; let m; DUR.lastIndex = 0;
+  while ((m = DUR.exec(t))) {
+    const mult = /^h/i.test(m[3]) ? 3600 : /^s/i.test(m[3]) ? 1 : 60, lo = num(m[1]) * mult, hi = m[2] ? num(m[2]) * mult : 0;
+    if (lo > 0 && lo <= 86400) out.push({ secs: Math.round(lo), hi: Math.round(hi), text: m[0] });
+  }
+  return out;
+}
+function human(secs) { const h = Math.floor(secs / 3600), m = Math.round(secs % 3600 / 60); if (secs < 60) return secs + " s"; return h ? (m ? `${h} h ${m} min` : `${h} h`) : `${m} min`; }
+const clock = s => { s = Math.max(0, Math.ceil(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(x).padStart(2, "0"); };
+
+// ---------- timers (they keep running across pages and reloads) ----------
+let timers = store.get("~timers", []), audio = null, ringing = 0;
+const saveTimers = () => store.set("~timers", timers);
+addEventListener("pointerdown", () => { try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch {} }, { capture: true });
+function beep() {
+  if (!audio) return;
+  const t = audio.currentTime;
+  for (const [d, f] of [[0, 880], [.18, 880], [.36, 1175]]) {
+    const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = f; o.type = "sine";
+    g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(.35, t + d + .02); g.gain.exponentialRampToValueAtTime(.001, t + d + .16);
+    o.connect(g).connect(audio.destination); o.start(t + d); o.stop(t + d + .2);
+  }
+}
+function startTimer(label, secs, recipe) {
+  timers.push({ id: Date.now() + Math.random(), label, recipe, secs, ends: Date.now() + secs * 1000, left: null, rang: false });
+  saveTimers(); drawDock();
+}
+// Rebuilt only when a timer starts, stops, pauses or rings; otherwise just the numbers change, so a tap never lands on a replaced button.
+let dockSig = "";
+function drawDock() {
+  const dock = $("#dock"), now = Date.now();
+  const left = t => t.left != null ? t.left : (t.ends - now) / 1000, isDone = t => t.left == null && left(t) <= 0;
+  const sig = timers.map(t => `${t.id}|${t.left != null}|${isDone(t)}|${t.label}`).join(";");
+  if (sig === dockSig) { for (const t of timers) { const el = dock.querySelector(`.tm[data-id="${t.id}"] .left`); if (el) el.textContent = isDone(t) ? "Done" : clock(left(t)); } return; }
+  dockSig = sig;
+  dock.innerHTML = timers.map(t => {
+    const left = t.left != null ? t.left : (t.ends - now) / 1000, done = t.left == null && left <= 0;
+    return `<div class="tm${done ? " ring" : ""}${t.left != null ? " paused" : ""}" data-id="${t.id}">
+      ${icon("timer")}<span class="lab">${esc(t.label)}</span><span class="left">${done ? "Done" : clock(left)}</span>
+      ${done ? `<button class="txt" data-a="ok">OK</button>` : `<button class="txt" data-a="add">+1</button><button data-a="pause" aria-label="${t.left != null ? "Resume" : "Pause"}">${icon(t.left != null ? "play" : "pause")}</button>`}
+      <button data-a="x" aria-label="Stop timer">${icon("x")}</button></div>`;
+  }).join("");
+}
+$("#dock").addEventListener("click", e => {
+  const b = e.target.closest("button"), el = e.target.closest(".tm"); if (!b || !el) return;
+  const t = timers.find(x => String(x.id) === el.dataset.id); if (!t) return;
+  if (b.dataset.a === "x" || b.dataset.a === "ok") timers = timers.filter(x => x !== t);
+  else if (b.dataset.a === "add") { if (t.left != null) t.left += 60; else t.ends += 60000; }
+  else if (b.dataset.a === "pause") { if (t.left != null) { t.ends = Date.now() + t.left * 1000; t.left = null; } else t.left = Math.max(0, (t.ends - Date.now()) / 1000); }
+  saveTimers(); drawDock();
+});
+setInterval(() => {
+  if (!timers.length) return;
+  const now = Date.now(); let anyRing = false;
+  for (const t of timers) if (t.left == null && t.ends <= now) { anyRing = true; if (!t.rang) { t.rang = true; saveTimers(); try { navigator.vibrate?.([300, 150, 300, 150, 600]); } catch {} } }
+  drawDock();
+  if (anyRing && now - ringing > 1400) { ringing = now; beep(); }
+}, 250);
+drawDock();
+
+// ---------- state on this device ----------
+const favs = () => store.get("~favs", []);
+const isFav = id => favs().includes(id);
+const toggleFav = id => { const f = favs(); store.set("~favs", f.includes(id) ? f.filter(x => x !== id) : [...f, id]); };
+const ticks = id => store.get(id, []);
+const doneSteps = id => store.get("~steps:" + id, []);
+const scaleOf = id => store.get("~scale:" + id, 1);
+function touch(id) { const r = store.get("~recent", []).filter(x => x.id !== id); r.unshift({ id, at: Date.now() }); store.set("~recent", r.slice(0, 12)); }
+const sizeNow = () => store.get("~size", 0);
+function setSize(n) { store.set("~size", n); document.documentElement.dataset.size = n; }
+setSize(sizeNow());
+
+// ---------- the book ----------
+let book = [], byId = {}, courses = [];
+const app = $("#app");
+const ui = { q: "", course: "", tag: "", fav: false, quick: false, view: store.get("~view", "course"), scroll: 0 };
+
+async function boot() {
+  app.innerHTML = `<div class="wrap"><p class="empty">Opening the Recipe Box…</p></div>`;
+  let entries = [];
+  try {
+    const readme = await text("README.md"), idx = (readme.split(/^## Index\s*$/m)[1] || "").split(/^## /m)[0];
+    let course = "Recipes";
+    for (const line of idx.split("\n")) {
+      let m;
+      if ((m = line.match(/^### (.+)/))) course = m[1].trim();
+      else if ((m = line.match(/^- \[([^\]]+)\]\(([^)]+\.md)\)/))) entries.push({ name: m[1], path: m[2], id: m[2].split("/").pop().replace(/\.md$/, ""), course });
+    }
+  } catch { app.innerHTML = `<div class="wrap"><p class="empty">The recipes didn't load. Check the connection and reload the page.</p></div>`; return; }
+  const got = await Promise.all(entries.map(e => text(e.path).then(md => load(md, e), () => null)));
+  book = got.filter(Boolean); byId = Object.fromEntries(book.map(r => [r.id, r]));
+  courses = [...new Set(entries.map(e => e.course))];
+  addEventListener("hashchange", route); route();
+}
+
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1)), [id, sub] = h.split("/");
+  document.body.classList.remove("cooking"); releaseWake();
+  if (id && byId[id]) { touch(id); if (sub === "cook") cook(byId[id]); else recipe(byId[id]); }
+  else home();
+}
+
+// ---------- home: the index ----------
+function home() {
+  document.title = "Recipe Box";
+  const hr = new Date().getHours(), hi = hr < 11 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening";
+  const tags = [...new Set(book.flatMap(r => r.tags))].sort();
+  const recent = store.get("~recent", []).filter(x => byId[x.id]);
+  const going = recent.map(x => ({ r: byId[x.id], c: store.get("~cook:" + x.id, null) })).find(x => x.c && Date.now() - x.c.at < 36e5 * 18 && x.c.step < x.r.steps.length);
+  const fav = book.filter(r => isFav(r.id));
+  app.innerHTML = `
+    <header class="bar" id="bar"><span class="title always serif">Recipe Box</span>
+      <button class="ib plain" id="size" title="Text size" aria-label="Text size">${icon("aa")}</button></header>
+    <div class="wrap">
+      <div class="hello"><div><h1>${hi}.</h1><p>${book.length} recipe${book.length === 1 ? "" : "s"} in the box${offline ? " · saved copy, no connection" : ""}.</p></div></div>
+      <div id="install" hidden><button class="ib go" type="button">Put Recipe Box on my Home screen</button><p hidden></p></div>
+      ${going ? `<a class="resume" href="#${going.r.id}/cook"><div><div class="k">Keep cooking</div><div class="t">${esc(going.r.title)}</div>
+        <div class="s">Step ${going.c.step + 1} of ${going.r.steps.length}${ticks(going.r.id).length ? ` · ${ticks(going.r.id).length} of ${going.r.items.length} ingredients ticked` : ""}</div></div>
+        <span class="ib">${icon("play")} Continue</span></a>` : ""}
+      <div class="search">${icon("search")}<input id="q" type="search" placeholder="Search recipes or ingredients, like ricotta" aria-label="Search recipes or ingredients" autocomplete="off" value="${esc(ui.q)}"></div>
+      <div class="chips" id="chips">
+        <button class="chip${ui.fav ? " on" : ""}" data-f="fav">${icon("heart")} Favourites <span class="n">${fav.length}</span></button>
+        <button class="chip${ui.quick ? " on" : ""}" data-f="quick">${icon("clock")} Under 1 hour</button>
+        ${tags.map(t => `<button class="chip${ui.tag === t ? " on" : ""}" data-tag="${esc(t)}">${esc(t)}</button>`).join("")}
+      </div>
+      <div id="shelves"></div>
+      <section class="sect"><div class="toc-head"><h2 class="serif" style="font-size:1.45rem">Contents</h2>
+        <div class="seg" role="tablist"><button data-v="course" class="${ui.view === "course" ? "on" : ""}">By course</button><button data-v="az" class="${ui.view === "az" ? "on" : ""}">A to Z</button></div></div>
+        <div class="courses" id="courses" style="margin:8px 0 4px"></div>
+        <div class="toc"><div class="toc-body" id="toc"></div><nav class="rail" id="rail" aria-label="Jump to letter"></nav></div>
+      </section>
+    </div>`;
+  const q = $("#q");
+  q.addEventListener("input", () => { ui.q = q.value; drawList(); });
+  $("#chips").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.f) ui[b.dataset.f] = !ui[b.dataset.f]; else ui.tag = ui.tag === b.dataset.tag ? "" : b.dataset.tag;
+    $$("#chips .chip").forEach(c => c.classList.toggle("on", c.dataset.f ? ui[c.dataset.f] : ui.tag === c.dataset.tag));
+    drawList();
+  });
+  $$(".seg button").forEach(b => b.onclick = () => { ui.view = b.dataset.v; store.set("~view", ui.view); $$(".seg button").forEach(x => x.classList.toggle("on", x === b)); drawList(); });
+  $("#size").onclick = () => setSize((sizeNow() + 1) % 3);
+  installButton();
+  drawList(); barLine();
+  requestAnimationFrame(() => scrollTo(0, ui.scroll));
+}
+function matches(r) {
+  const words = ui.q.toLowerCase().split(/\s+/).filter(Boolean);
+  return words.every(w => r.find.includes(w)) && (!ui.course || r.course === ui.course) && (!ui.tag || r.tags.includes(ui.tag)) && (!ui.fav || isFav(r.id)) && (!ui.quick || (r.minutes && r.minutes <= 60));
+}
+function rowHtml(r) {
+  const words = ui.q.toLowerCase().split(/\s+/).filter(Boolean), c = courseOf(r.course);
+  let hit = "";
+  if (words.length && !words.every(w => (r.title + " " + r.about).toLowerCase().includes(w))) {
+    const ing = r.items.find(i => words.some(w => i.name.toLowerCase().includes(w)));
+    if (ing) { let t = esc(plainText(ing.name).replace(/\(new\)/gi, "").trim()); for (const w of words) t = t.replace(new RegExp("(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig"), "<mark>$1</mark>"); hit = `<div class="hit">Uses ${t}</div>`; }
+    else hit = `<div class="hit">In the steps</div>`;
+  }
+  const t = ticks(r.id).length, made = store.get("~made:" + r.id, 0);
+  return `<a class="row" href="#${r.id}" style="${tint(c)}"><span class="badge">${esc(r.title.charAt(0))}</span>
+    <div class="body"><div class="t">${esc(r.title)}${isFav(r.id) ? icon("heart") : ""}</div>${hit || `<div class="a">${esc(plainText(r.about))}</div>`}</div>
+    <div class="m">${r.facts.time ? `<b>${esc(shortTime(r.facts.time))}</b>` : ""}${r.facts.serves ? "Serves " + esc(r.facts.serves.replace(/\s*\(.*\)/, "")) : ""}${t ? `<br>${t}/${r.items.length} ticked` : made ? `<br>Made ${dateShort(made)}` : ""}</div></a>`;
+}
+const shortTime = t => t.replace(/^about\s+/i, "").replace(/\s*\(.*?\)/g, "").split(",")[0];
+const dateShort = ms => new Date(ms).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+function drawList() {
+  const list = book.filter(matches), toc = $("#toc"), rail = $("#rail"), filtering = ui.q || ui.tag || ui.fav || ui.quick;
+  // shelves: recently opened and favourites, only while browsing
+  const recent = store.get("~recent", []).map(x => byId[x.id]).filter(Boolean).slice(0, 4), fav = book.filter(r => isFav(r.id));
+  const tile = r => { const c = courseOf(r.course); return `<a class="tile" href="#${r.id}" style="${tint(c)}"><span class="mono">${esc(r.title.charAt(0))}</span>
+    ${isFav(r.id) ? `<span class="heart">${icon("heart")}</span>` : ""}<span class="cat">${esc(r.course)}</span><span class="t">${esc(r.title)}</span><span class="a">${esc(plainText(r.about))}</span>
+    <span class="m">${r.facts.time ? `<span>${icon("clock")} ${esc(shortTime(r.facts.time))}</span>` : ""}${r.facts.serves ? `<span>${icon("users")} ${esc(r.facts.serves.replace(/\s*\(.*\)/, ""))}</span>` : ""}</span></a>`; };
+  $("#shelves").innerHTML = filtering || ui.course ? "" :
+    (recent.length ? `<section class="sect"><h2>Recently opened</h2><div class="shelf">${recent.map(tile).join("")}</div></section>` : "") +
+    (fav.length ? `<section class="sect"><h2>Favourites</h2><div class="shelf">${fav.map(tile).join("")}</div></section>` : "");
+  // course cards
+  $("#courses").innerHTML = ui.view === "course" ? courses.map(c => { const n = book.filter(r => r.course === c).length, col = courseOf(c);
+    return `<button class="course${ui.course === c ? " on" : ""}" style="${tint(col)}" data-c="${esc(c)}"${n ? "" : " disabled"}><b>${esc(c)}</b><span>${n} recipe${n === 1 ? "" : "s"}</span></button>`; }).join("") : "";
+  $$("#courses .course").forEach(b => b.onclick = () => { ui.course = ui.course === b.dataset.c ? "" : b.dataset.c; drawList(); });
+  // contents
+  let groups;
+  if (ui.view === "az") {
+    const letter = r => { const ch = r.title.trim().charAt(0).toUpperCase(); return /[A-Z]/.test(ch) ? ch : "#"; };
+    groups = [...new Set(list.map(letter))].sort((a, b) => a === "#" ? -1 : b === "#" ? 1 : a.localeCompare(b)).map(L => ({ name: L, id: "L-" + L, items: list.filter(r => letter(r) === L).sort((a, b) => a.title.localeCompare(b.title, undefined, { numeric: true })) }));
+  } else groups = courses.map(c => ({ name: c, id: "C-" + c.replace(/\W/g, ""), items: list.filter(r => r.course === c) })).filter(g => g.items.length);
+  toc.innerHTML = groups.length ? groups.map(g => `<div class="group" id="${g.id}"><h3>${esc(g.name)}<small>${g.items.length}</small></h3>${g.items.map(rowHtml).join("")}</div>`).join("")
+    : `<p class="empty">No recipe matches that.${filtering || ui.course ? ` <button class="linkbtn" id="reset">Show all recipes</button>` : ""}</p>`;
+  $("#reset")?.addEventListener("click", () => { Object.assign(ui, { q: "", course: "", tag: "", fav: false, quick: false }); home(); });
+  if (ui.view === "az") {
+    const have = new Set(groups.map(g => g.name));
+    rail.innerHTML = ["#", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map(L => `<button data-l="${L}"${have.has(L) ? "" : " disabled"}>${L}</button>`).join("");
+    $$("button", rail).forEach(b => b.onclick = () => document.getElementById("L-" + b.dataset.l)?.scrollIntoView({ block: "start" }));
+    rail.hidden = false;
+  } else rail.hidden = true;
+}
+function barLine() { const bar = $("#bar"); if (!bar) return; const f = () => bar.classList.toggle("lined", scrollY > 8); onscroll = () => { f(); if (!location.hash.slice(1)) ui.scroll = scrollY; }; f(); }
+
+// ---------- one recipe ----------
+let pop = null;
+function factsHtml(r, f) {
+  const out = [];
+  if (r.facts.serves) out.push(["users", "Serves", scaleSeg(r.facts.serves, f)]);
+  if (r.facts.makes) out.push(["plate", "Makes", scaleSeg(r.facts.makes, f)]);
+  if (r.facts.time) out.push(["clock", "Time", r.facts.time]);
+  for (const [k, v] of Object.entries(r.facts)) if (!["serves", "makes", "time"].includes(k)) out.push(["check", cap(k), v]);
+  return out.length ? `<div class="facts">${out.map(([i, k, v]) => `<div class="fact">${icon(i)}<div><small>${esc(k)}</small><b>${inline(v)}</b></div></div>`).join("")}</div>` : "";
+}
+function ingHtml(r, f, only) {
+  const on = new Set(ticks(r.id));
+  return r.parts.map(p => {
+    const items = only ? p.items.filter(it => only.has(it)) : p.items; if (!items.length && (only || !p.notes.length)) return "";
+    return `${r.parts.length > 1 || p.name !== "Ingredients" ? `<h3 class="part">${inline(p.name)}</h3>` : ""}` +
+      items.map(it => `<label class="ing"><input type="checkbox" data-k="${it.k}"${on.has(it.k) ? " checked" : ""}><span class="tx">${it.amt ? `<span class="amt">${inline(scaleAmt(it.amt, f))}</span> ` : ""}${inline(it.name)}</span></label>`).join("") +
+      (!only && p.notes.length ? `<p class="note">${inline(p.notes.join(" "))}</p>` : "");
+  }).join("");
+}
+function bindTicks(el, r) {
+  el.addEventListener("change", e => {
+    const b = e.target; if (!b.matches("input[data-k]")) return;
+    const s = new Set(ticks(r.id)); b.checked ? s.add(b.dataset.k) : s.delete(b.dataset.k); store.set(r.id, [...s]);
+    $$(`input[data-k="${b.dataset.k}"]`).forEach(x => x.checked = b.checked); progress(r);
+  });
+}
+function progress(r) { const n = ticks(r.id).length; $$(".js-count").forEach(e => e.textContent = `${n} of ${r.items.length}`); $$(".prog i").forEach(e => e.style.width = (r.items.length ? n / r.items.length * 100 : 0) + "%"); }
+function stepHtml(s, n, done, now) {
+  return `<li class="step${done ? " done" : ""}${now ? " now" : ""}" data-n="${n}"><span class="num">${n + 1}</span><div>
+    ${s.name ? `<span class="name">${inline(s.name)}</span>` : ""}<div class="tx">${inline(s.name ? s.rest : s.raw)}</div>
+    ${s.times.length ? `<div class="timers-in">${s.times.map((t, j) => `<button class="tchip" data-t="${n}:${j}">${icon("timer")} ${human(t.secs)} timer${t.hi ? ` <span style="font-weight:500;opacity:.75">(up to ${human(t.hi)})</span>` : ""}</button>`).join("")}</div>` : ""}
+  </div></li>`;
+}
+function timerLabel(r, s, n) { return `${plainText(s.name).replace(/\s*\(new\)/i, "") || "Step " + (n + 1)} · ${r.title}`; }
+function recipe(r) {
+  document.title = r.title + " · Recipe Box";
+  const f = scaleOf(r.id), c = courseOf(r.course), done = new Set(doneSteps(r.id)), idx = refIndex(r), made = store.get("~made:" + r.id, 0);
+  const now = r.steps.findIndex((s, i) => !done.has(i));
+  let n = 0;
+  app.innerHTML = `
+    <header class="bar" id="bar"><a class="ib plain" href="#" aria-label="All recipes">${icon("back")} <span>Recipes</span></a><span class="title">${esc(r.title)}</span>
+      <button class="ib plain" id="size" aria-label="Text size">${icon("aa")}</button>
+      <button class="ib plain${isFav(r.id) ? " on" : ""}" id="fav" aria-label="Favourite">${icon("heart")}</button>
+      ${r.steps.length ? `<a class="ib go hide-s" href="#${r.id}/cook">${icon("play")}<span> Start cooking</span></a>` : ""}</header>
+    <div class="wrap" style="${tint(c)}">
+      <div class="hero"><div class="cat">${esc(r.course)}</div><h1>${esc(r.title)}</h1>${r.about ? `<p class="about">${inline(r.about)}</p>` : ""}
+        <div id="facts">${factsHtml(r, f)}</div>
+        ${r.tags.length ? `<div class="tags">${r.tags.map(t => `<button data-tag="${esc(t)}">${esc(t)}</button>`).join("")}</div>` : ""}
+        ${made ? `<p class="made">${icon("check")} Last made ${new Date(made).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}</p>` : ""}
+        ${r.intro.length ? `<div class="callout"><p>${inline(r.intro.join(" "))}</p></div>` : ""}
+        ${r.other.map(o => `<div class="callout"><h4>${inline(o.name)}</h4>${o.paras.map(p => `<p>${inline(p)}</p>`).join("")}</div>`).join("")}
+      </div>
+      <div class="split">
+        <aside class="panel ingp" id="ingp">
+          <div class="head"><h2>Ingredients <small class="js-count"></small></h2><div class="prog"><i></i></div>
+            <div class="scale">Amounts<div class="seg" id="scale">${[.5, 1, 1.5, 2, 3].map(x => `<button data-x="${x}" class="${x === f ? "on" : ""}">${x === .5 ? "½" : x === 1.5 ? "1½" : x}×</button>`).join("")}</div></div>
+            ${f !== 1 ? `<p class="scaled-note">Amounts in the list are ${f === .5 ? "halved" : f === 2 ? "doubled" : "× " + f}. The steps still give the original amounts.</p>` : ""}</div>
+          <div class="list" id="ings">${ingHtml(r, f)}</div>
+          <div class="foot"><span class="js-count" style="color:var(--soft);font-size:.9rem"></span><button class="linkbtn" id="clear">Clear checkmarks</button></div>
+        </aside>
+        <section class="method">
+          <h2>Method ${r.steps.length ? `<a class="ib go" href="#${r.id}/cook">${icon("play")} Cook step by step</a>` : ""}</h2>
+          ${r.method.map(p => `${p.name ? `<h3 class="part">${inline(p.name)}</h3>` : ""}<ol class="steps">${p.steps.map(s => stepHtml(s, n, done.has(n), n++ === now)).join("")}</ol>`).join("")}
+          ${r.steps.length ? `<p style="color:var(--soft);font-size:.88rem;margin:10px 0 0">Tap a step when it's done. Tap an underlined ingredient to see how much.</p>` : ""}
+          ${r.notes.length ? `<div class="tips"><h2>Tips</h2><ul>${r.notes.map(x => `<li>${inline(x)}</li>`).join("")}</ul></div>` : ""}
+          ${r.source ? `<div class="source">${inline(r.source)}</div>` : ""}
+        </section>
+      </div>
+    </div>`;
+  scrollTo(0, 0); barLine(); progress(r);
+  $$(".step .tx", app).forEach(el => markRefs(el, idx));
+  bindTicks($("#ingp"), r);
+  $("#clear").onclick = () => { store.set(r.id, []); $$("input[data-k]").forEach(b => b.checked = false); progress(r); };
+  $("#fav").onclick = e => { toggleFav(r.id); e.currentTarget.classList.toggle("on", isFav(r.id)); };
+  $("#size").onclick = () => setSize((sizeNow() + 1) % 3);
+  $("#scale").onclick = e => { const b = e.target.closest("button"); if (!b) return; store.set("~scale:" + r.id, +b.dataset.x); const y = scrollY, ly = $("#ings").scrollTop; recipe(r); scrollTo(0, y); $("#ings").scrollTop = ly; };
+  $$(".tags button").forEach(b => b.onclick = () => { Object.assign(ui, { tag: b.dataset.tag, q: "", course: "", fav: false, quick: false, scroll: 0 }); location.hash = ""; });
+  app.querySelector(".method").addEventListener("click", e => {
+    const tc = e.target.closest(".tchip"); if (tc) { const [i, j] = tc.dataset.t.split(":").map(Number); startTimer(timerLabel(r, r.steps[i], i), r.steps[i].times[j].secs, r.id); return; }
+    if (e.target.closest("a,.ref")) return;
+    const li = e.target.closest(".step"); if (!li) return;
+    const s = new Set(doneSteps(r.id)), i = +li.dataset.n; s.has(i) ? s.delete(i) : s.add(i); store.set("~steps:" + r.id, [...s]);
+    const first = r.steps.findIndex((x, k) => !s.has(k));
+    $$(".step", app).forEach(el => { const k = +el.dataset.n; el.classList.toggle("done", s.has(k)); el.classList.toggle("now", k === first); });
+  });
+  refPopups(r, f);
+}
+// A tap or hover on an underlined ingredient shows its amount; on a big screen the line in the list lights up too.
+let cur = null;
+function refPopups(r, f) { cur = { r, f }; }
 {
-  const box = document.getElementById("install"), button = box.querySelector("button"), how = box.querySelector("p"), ua = navigator.userAgent;
-  const android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua); let ask = null;
+  const show = el => {
+    if (!cur) return; const { r, f } = cur;
+    hidePop(); const list = el.dataset.i.split(",").map(i => r.items[+i]);
+    pop = document.createElement("div"); pop.className = "pop";
+    pop.innerHTML = list.map(it => `<div>${r.parts.length > 1 ? `<small>${esc(it.part)}</small><br>` : ""}<b>${inline(scaleAmt(it.amt, f) || "")}</b> ${inline(it.name)}</div>`).join("");
+    document.body.append(pop);
+    const b = el.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+    pop.style.left = Math.max(8, Math.min(innerWidth - w - 8, b.left + b.width / 2 - w / 2)) + "px";
+    pop.style.top = (b.top - h - 8 > 8 ? b.top - h - 8 : b.bottom + 8) + "px";
+    for (const it of list) { const lab = $(`#ingp input[data-k="${it.k}"]`)?.closest("label"); if (lab && innerWidth >= 900) { lab.classList.remove("flash"); void lab.offsetWidth; lab.classList.add("flash"); lab.scrollIntoView({ block: "nearest", behavior: "smooth" }); } }
+  };
+  app.addEventListener("pointerover", e => { const el = e.target.closest(".ref"); if (el && e.pointerType === "mouse") show(el); });
+  app.addEventListener("pointerout", e => { if (e.target.closest(".ref") && e.pointerType === "mouse") hidePop(); });
+  app.addEventListener("click", e => { const el = e.target.closest(".ref"); if (el) { show(el); clearTimeout(show.t); show.t = setTimeout(hidePop, 3500); } else hidePop(); });
+}
+function hidePop() { pop?.remove(); pop = null; }
+addEventListener("scroll", hidePop, { passive: true });
+
+// ---------- cook mode: one step at a time ----------
+let wake = null;
+async function keepAwake() { try { wake = await navigator.wakeLock?.request("screen"); } catch {} }
+function releaseWake() { try { wake?.release(); } catch {} wake = null; }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && document.body.classList.contains("cooking")) keepAwake(); });
+function cook(r) {
+  document.title = "Cooking · " + r.title; document.body.classList.add("cooking"); keepAwake(); hidePop();
+  const f = scaleOf(r.id), idx = refIndex(r), N = r.steps.length;
+  cur = { r, f };
+  let at = Math.min(store.get("~cook:" + r.id, { step: 0 }).step || 0, N);
+  app.innerHTML = `<div id="cook" role="dialog" aria-label="Cooking ${esc(r.title)}">
+    <div class="top"><a class="ib plain" href="#${r.id}" aria-label="Back to the recipe">${icon("x")}</a><div class="t"><b>${esc(r.title)}</b><span id="where"></span></div>
+      <button class="ib plain" id="size" aria-label="Text size">${icon("aa")}</button></div>
+    <div class="ticks" id="ticks">${r.steps.map((s, i) => `<button data-n="${i}" aria-label="Step ${i + 1}"><i></i></button>`).join("")}</div>
+    <div class="cbody"><aside class="cside" id="cside"></aside><section class="cmain" id="cmain"></section></div>
+    <div class="cnav"><button class="prev" id="prev">${icon("prev")} Back</button><button class="next" id="next"></button></div></div>`;
+  const side = $("#cside"), main = $("#cmain");
+  bindTicks(side, r);
+  function draw(dir) {
+    store.set("~cook:" + r.id, { step: at, at: Date.now() });
+    $$("#ticks button").forEach((b, i) => { b.className = i < at ? "done" : i === at ? "now" : ""; });
+    $("#prev").disabled = at === 0;
+    if (at >= N) {
+      $("#where").textContent = "All steps done";
+      $("#next").innerHTML = `${icon("check")} Back to the recipe`;
+      side.innerHTML = `<h4>Ingredients</h4>${ingHtml(r, f)}`;
+      main.innerHTML = `<div class="fin"><h2>Enjoy it.</h2><p>${esc(r.title)} is done.${r.notes.length ? " Tips for next time are on the recipe." : ""}</p>
+        <button class="ib go" id="madeit">${icon("check")} Mark as made today</button><button class="ib" id="reset">Clear ticks and steps</button></div>`;
+      $("#madeit").onclick = e => { store.set("~made:" + r.id, Date.now()); e.currentTarget.innerHTML = `${icon("check")} Saved`; e.currentTarget.disabled = true; };
+      $("#reset").onclick = e => { store.set(r.id, []); store.set("~steps:" + r.id, []); store.set("~cook:" + r.id, { step: 0, at: 0 }); $$("input[data-k]").forEach(b => b.checked = false); e.currentTarget.textContent = "Cleared"; };
+      return;
+    }
+    const s = r.steps[at], sec = r.method.find(p => p.steps.includes(s));
+    $("#where").textContent = `Step ${at + 1} of ${N}${sec && sec.name ? " · " + plainText(sec.name) : ""}`;
+    $("#next").innerHTML = at === N - 1 ? `Finish ${icon("check")}` : `Next step ${icon("next")}`;
+    main.innerHTML = `<div class="${dir > 0 ? "slide-l" : dir < 0 ? "slide-r" : ""}"><div class="k">Step ${at + 1}</div>${s.name ? `<h2>${inline(s.name)}</h2>` : ""}<div class="tx">${inline(s.name ? s.rest : s.raw)}</div>
+      ${s.times.length ? `<div class="timers-in">${s.times.map((t, j) => `<button class="tchip" data-j="${j}">${icon("timer")} Start ${human(t.secs)} timer${t.hi ? ` <span style="font-weight:500;opacity:.75">(up to ${human(t.hi)})</span>` : ""}</button>`).join("")}</div>` : ""}</div>`;
+    const used = markRefs($(".tx", main), idx), only = new Set([...used].map(i => r.items[i]));
+    side.innerHTML = `<h4>For this step</h4>${only.size ? ingHtml(r, f, only) : `<p class="none">Nothing new to measure.</p>`}
+      <details><summary>All ingredients</summary>${ingHtml(r, f)}</details>`;
+    $$(".tchip", main).forEach(b => b.onclick = () => { startTimer(timerLabel(r, s, at), s.times[+b.dataset.j].secs, r.id); b.innerHTML = `${icon("check")} Timer running`; });
+    main.scrollTop = 0;
+  }
+  const go = d => { const to = Math.max(0, Math.min(N, at + d)); if (to === at && d > 0 && at >= N) { location.hash = r.id; return; } if (to === at) return;
+    if (d > 0) { const s = new Set(doneSteps(r.id)); s.add(at); store.set("~steps:" + r.id, [...s]); }
+    at = to; draw(d); };
+  $("#next").onclick = () => go(1); $("#prev").onclick = () => go(-1);
+  $("#ticks").onclick = e => { const b = e.target.closest("button"); if (b) { const to = +b.dataset.n, d = to - at; at = to; draw(d); } };
+  $("#size").onclick = () => setSize((sizeNow() + 1) % 3);
+  main.addEventListener("click", e => { const el = e.target.closest(".ref"); if (!el) return; const ks = el.dataset.i.split(",").map(i => r.items[+i].k);
+    for (const k of ks) { const lab = $(`#cside input[data-k="${k}"]`)?.closest("label"); if (lab) { lab.classList.remove("flash"); void lab.offsetWidth; lab.classList.add("flash"); } } });
+  let x0 = null, y0 = 0;
+  main.addEventListener("pointerdown", e => { x0 = e.clientX; y0 = e.clientY; });
+  main.addEventListener("pointerup", e => { if (x0 == null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null; if (Math.abs(dx) > 70 && Math.abs(dy) < 50) go(dx < 0 ? 1 : -1); });
+  onkeydown = e => { if (!document.body.classList.contains("cooking")) return; if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); go(1); } else if (e.key === "ArrowLeft") go(-1); else if (e.key === "Escape") location.hash = r.id; };
+  onscroll = null; draw(0);
+}
+
+// ---------- Home screen button: phones only, and not once it's installed ----------
+let ask = null;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); ask = e; });
+addEventListener("appinstalled", () => { const b = $("#install"); if (b) b.hidden = true; });
+function installButton() {
+  const box = $("#install"); if (!box) return;
+  const ua = navigator.userAgent, android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua), how = $("p", box);
   if ((android || ios) && !matchMedia("(display-mode: standalone)").matches && !navigator.standalone) box.hidden = false;
-  addEventListener("beforeinstallprompt", e => { e.preventDefault(); ask = e; how.hidden = true; });
-  addEventListener("appinstalled", () => { box.hidden = true; });
-  button.addEventListener("click", async () => {
+  $("button", box).onclick = async () => {
     if (ask) { const a = ask; ask = null; a.prompt(); await a.userChoice; return; }
     how.innerHTML = ios ? "In Safari, tap the page menu in the address bar, then <b>Share</b> (or the Share button, if you see one). Scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b>."
       : "In Chrome, tap <b>⋮</b> at the top right, then <b>Install and create shortcut</b>, then <b>Install</b>. Don't see it? You're in another app's browser: <a href=\"intent://" + location.host + location.pathname + "#Intent;scheme=https;package=com.android.chrome;end\">open this page in Chrome</a> first.";
     how.hidden = false;
-  });
+  };
 }
 
-(async () => {
-  const list = document.getElementById("list"), index = document.getElementById("index"), none = document.getElementById("none"), q = document.getElementById("q");
-  try {
-    const links = [...(await text("README.md")).split(/^## Index\s*$/m)[1].split(/^## /m)[0].matchAll(/^- \[([^\]]+)\]\(([^)]+\.md)\)/gm)].map(m => ({ name: m[1], path: m[2], id: m[2].split("/").pop().replace(/\.md$/, "") }));
-    const got = await Promise.all(links.map(l => text(l.path).then(md => card(parse(md), l.id), () => null)));
-    links.forEach((l, i) => {
-      if (!got[i]) return;
-      list.append(got[i]);
-      const a = document.createElement("a"); a.href = "#" + l.id; a.textContent = l.name; index.append(a); got[i].chip = a;
-    });
-  } catch { none.textContent = "The recipes didn't load. Check the connection and reload the page."; none.hidden = false; return; }
-  q.addEventListener("input", () => {
-    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean); let n = 0;
-    for (const c of list.children) { const hit = words.every(w => c.dataset.find.includes(w)); c.hidden = c.chip.hidden = !hit; n += hit; }
-    none.hidden = n > 0;
-  });
-  const go = () => { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); };
-  go(); document.fonts?.ready.then(go);
-})();
+// Works offline once opened (needs https, so not on the kitchen tablet's local copy, which has its own saved files).
+if ("serviceWorker" in navigator && isSecureContext) navigator.serviceWorker.register("sw.js").catch(() => {});
+boot();
 </script>
 </body>
 </html>

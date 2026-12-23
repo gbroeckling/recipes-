@@ -4,9 +4,9 @@ Garry's recipe collection. One Markdown file per recipe.
 
 ## Cook from them
 
-**[Open the Recipe Box](https://gbroeckling.github.io/recipes-/)** to search the recipes and tick off ingredients as you go. On a phone, its first button puts it on your Home screen.
+**[Open the Recipe Box](https://gbroeckling.github.io/recipes-/)**: an index by course or A to Z, search by recipe or ingredient, favourites, amounts for ½× to 3×, and a step-by-step cook mode with the ingredients for each step and timers taken from the steps. Ticks, finished steps and timers stay on the device. On a phone, its first button puts it on your Home screen.
 
-The page (`index.html`) reads the index below and each recipe file, so a new recipe shows up there once it's in the index.
+The page (`index.html`) reads the index below (its `###` headings are the courses) and each recipe file, so a new recipe shows up there once it's in the index.
 
 ## Layout
 
