@@ -249,6 +249,56 @@
   #install p { background:var(--tint); border-radius:12px; padding:12px 14px; margin:10px 0 0; font-size:.94rem; }
   .offline { margin:14px 0 0; padding:10px 14px; border-radius:12px; background:#f3ede4; color:var(--soft); font-size:.9rem; }
 
+
+  /* ---------- edit and versions ---------- */
+  .tools { display:flex; gap:8px; flex-wrap:wrap; margin:16px 0 0; }
+  .tools .ib { height:40px; font-size:.9rem; }
+  .ed { max-width:900px; }
+  .ed .tabs { margin:18px 0 0; }
+  .ecard { background:var(--card); border:1px solid var(--edge); border-radius:var(--r); box-shadow:var(--shadow); padding:18px 20px; margin:16px 0 0; }
+  .ecard > h2 { font-size:1.25rem; margin:0 0 12px; display:flex; align-items:center; gap:10px; }
+  .ecard > h2 input { flex:1; }
+  .fld { display:block; margin:0 0 12px; }
+  .fld > span { display:block; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; font-weight:650; color:var(--soft); margin:0 0 4px; }
+  .ed input[type=text], .ed textarea { width:100%; font:inherit; color:inherit; background:var(--paper); border:1px solid var(--edge2); border-radius:10px; padding:10px 12px; }
+  .ed textarea { resize:vertical; min-height:70px; line-height:1.5; }
+  .ed input:focus, .ed textarea:focus { outline:2px solid var(--accent); outline-offset:0; background:#fff; }
+  .ed .mono { font:400 .92rem/1.5 ui-monospace, Consolas, monospace; min-height:60vh; }
+  .erow { display:grid; grid-template-columns:minmax(120px, 34%) 1fr auto; gap:8px; align-items:start; margin:0 0 8px; }
+  .erow.fact { grid-template-columns:minmax(100px, 24%) 1fr auto; }
+  .erow.one { grid-template-columns:1fr auto; }
+  .estep { display:grid; grid-template-columns:34px 1fr auto; gap:10px; align-items:start; padding:12px 0; border-top:1px dashed var(--edge); }
+  .estep:first-of-type { border-top:0; }
+  .estep .n { width:30px; height:30px; border-radius:50%; background:var(--tint); color:var(--accent); display:grid; place-items:center; font:650 .9rem var(--serif); margin-top:6px; }
+  .estep input { margin:0 0 6px; font-weight:600; }
+  .mv { display:flex; gap:2px; }
+  .mv button { width:36px; height:40px; border:1px solid var(--edge); background:var(--card); border-radius:8px; display:grid; place-items:center; padding:0; color:var(--soft); }
+  .mv button:hover { color:var(--ink); border-color:var(--edge2); }
+  .mv button.del:hover { color:var(--accent); }
+  .add { border:1px dashed var(--edge2); background:none; border-radius:10px; height:40px; padding:0 14px; color:var(--soft); font-weight:600; font-size:.9rem; display:inline-flex; align-items:center; gap:6px; }
+  .add:hover { color:var(--accent); border-color:var(--accent); }
+  .egroup { border:1px solid var(--edge); border-radius:12px; padding:14px; margin:0 0 12px; background:#fffcf8; }
+  .egroup .gh { display:flex; gap:8px; align-items:center; margin:0 0 10px; }
+  .egroup .gh input { font-weight:650; }
+  .hint { color:var(--soft); font-size:.86rem; margin:6px 0 0; }
+  .savebar { position:sticky; bottom:0; z-index:15; display:flex; gap:10px; align-items:center; padding:12px 0 max(12px, env(safe-area-inset-bottom)); margin:20px 0 0; background:linear-gradient(transparent, var(--page) 30%); }
+  .savebar input { flex:1; }
+  .msg { margin:12px 0 0; padding:12px 14px; border-radius:12px; font-size:.95rem; }
+  .msg.err { background:#fbe3dd; color:#8a2a14; }
+  .msg.ok { background:var(--sagetint); color:#3c5530; }
+  .vlist { list-style:none; margin:16px 0 0; padding:0; }
+  .vlist a { display:flex; gap:14px; align-items:center; padding:14px 12px; border-bottom:1px solid var(--edge); color:inherit; text-decoration:none; border-radius:10px; }
+  .vlist a:hover, .vlist a.on { background:var(--card); }
+  .vlist .d { flex:none; width:130px; color:var(--soft); font-size:.88rem; }
+  .vlist .t { flex:1; min-width:0; }
+  .vlist .cur { font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--sage); background:var(--sagetint); border-radius:6px; padding:2px 7px; margin-left:6px; }
+  .diff { margin:14px 0 0; border:1px solid var(--edge); border-radius:12px; overflow:hidden; font:400 .9rem/1.5 ui-monospace, Consolas, monospace; background:var(--card); }
+  .diff div { padding:3px 12px; white-space:pre-wrap; word-break:break-word; }
+  .diff .a { background:#e6f1df; } .diff .a::before { content:"+ "; color:var(--sage); font-weight:700; }
+  .diff .r { background:#fbe3dd; text-decoration:line-through; text-decoration-color:rgba(138,42,20,.35); } .diff .r::before { content:"− "; color:var(--accent); font-weight:700; }
+  .diff .gap { color:var(--faint); background:var(--paper); }
+  .vsplit { display:grid; grid-template-columns:minmax(260px, 360px) 1fr; gap:28px; align-items:start; }
+  @media (max-width:899px) { .vsplit { grid-template-columns:1fr; } .erow, .erow.fact { grid-template-columns:1fr auto; padding:0 0 10px; border-bottom:1px dashed var(--edge); } .erow > input:first-child { grid-column:1 / -1; } .erow.one > :first-child { grid-column:auto; } }
   @media (max-width:899px) {
     .split { grid-template-columns:1fr; gap:22px; }
     .ingp { position:static; max-height:none; }
@@ -290,6 +340,12 @@
   <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 101.9-5.4M3.5 4v4h4"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></symbol>
 </svg>
 <script>
 "use strict";
@@ -315,7 +371,11 @@ let offline = false;
 async function text(p) {
   try {
     const r = await fetch(p, { cache: "no-cache" }); if (!r.ok) throw new Error(r.status);
-    const t = (await r.text()).replace(/\r/g, ""); store.set("~file:" + p, t); return t;
+    let t = (await r.text()).replace(/\r/g, "");
+    // Just saved from this device: GitHub Pages takes a minute or two to publish, so show the saved text until it does.
+    const pend = store.get("~pending:" + p, null);
+    if (pend) { if (pend.text === t || Date.now() - pend.at > 20 * 60e3) store.set("~pending:" + p, null); else t = pend.text; }
+    store.set("~file:" + p, t); return t;
   } catch (e) { const t = store.get("~file:" + p, null); if (t != null) { offline = true; return t; } throw e; }
 }
 
@@ -381,7 +441,7 @@ function steps(lines) {
   });
 }
 function load(md, entry) {
-  const r = parse(md); r.id = entry.id; r.course = entry.course; r.parts = []; r.method = []; r.notes = []; r.other = []; r.source = "";
+  const r = parse(md); r.id = entry.id; r.course = entry.course; r.path = entry.path; r.entry = entry; r.md = md; r.parts = []; r.method = []; r.notes = []; r.other = []; r.source = "";
   for (const s of r.sections) {
     const all = s.parts.flatMap(p => p.lines);
     if (/^ingredients$/i.test(s.name)) r.parts = ingredientParts(s, r.id);
@@ -575,7 +635,10 @@ async function boot() {
 function route() {
   const h = decodeURIComponent(location.hash.slice(1)), [id, sub] = h.split("/");
   document.body.classList.remove("cooking"); releaseWake();
-  if (id && byId[id]) { touch(id); if (sub === "cook") cook(byId[id]); else recipe(byId[id]); }
+  if (id && byId[id]) {
+    touch(id);
+    if (sub === "cook") cook(byId[id]); else if (sub === "edit") editRecipe(byId[id]); else if (sub === "versions") versions(byId[id], h.split("/")[2]); else recipe(byId[id]);
+  }
   else home();
 }
 
@@ -722,6 +785,7 @@ function recipe(r) {
       <div class="hero"><div class="cat">${esc(r.course)}</div><h1>${esc(r.title)}</h1>${r.about ? `<p class="about">${inline(r.about)}</p>` : ""}
         <div id="facts">${factsHtml(r, f)}</div>
         ${r.tags.length ? `<div class="tags">${r.tags.map(t => `<button data-tag="${esc(t)}">${esc(t)}</button>`).join("")}</div>` : ""}
+        <div class="tools"><a class="ib" href="#${r.id}/edit">${icon("pencil")} Edit recipe</a><a class="ib" href="#${r.id}/versions">${icon("history")} Versions</a></div>
         ${made ? `<p class="made">${icon("check")} Last made ${new Date(made).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}</p>` : ""}
         ${r.intro.length ? `<div class="callout"><p>${inline(r.intro.join(" "))}</p></div>` : ""}
         ${r.other.map(o => `<div class="callout"><h4>${inline(o.name)}</h4>${o.paras.map(p => `<p>${inline(p)}</p>`).join("")}</div>`).join("")}
@@ -744,6 +808,7 @@ function recipe(r) {
       </div>
     </div>`;
   scrollTo(0, 0); barLine(); progress(r);
+  const flash = store.get("~flash:" + r.id, ""); if (flash) { store.set("~flash:" + r.id, ""); $(".tools", app).insertAdjacentHTML("afterend", `<div class="msg ok">${esc(flash)}</div>`); }
   $$(".step .tx", app).forEach(el => markRefs(el, idx));
   bindTicks($("#ingp"), r);
   $("#clear").onclick = () => { store.set(r.id, []); $$("input[data-k]").forEach(b => b.checked = false); progress(r); };
@@ -839,6 +904,311 @@ function cook(r) {
   main.addEventListener("pointerup", e => { if (x0 == null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null; if (Math.abs(dx) > 70 && Math.abs(dy) < 50) go(dx < 0 ? 1 : -1); });
   onkeydown = e => { if (!document.body.classList.contains("cooking")) return; if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); go(1); } else if (e.key === "ArrowLeft") go(-1); else if (e.key === "Escape") location.hash = r.id; };
   onscroll = null; draw(0);
+}
+
+// ---------- editing and versions: saved to GitHub with a key kept on this device ----------
+const REPO = "gbroeckling/recipes-", API = "https://api.github.com/repos/" + REPO;
+const ghKey = () => store.get("~ghkey", "");
+const b64 = s => { let x = ""; for (const c of new TextEncoder().encode(s)) x += String.fromCharCode(c); return btoa(x); };
+const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), c => c.charCodeAt(0))).replace(/\r/g, "");
+const encPath = p => p.split("/").map(encodeURIComponent).join("/");
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+async function gh(path, opt = {}, key = ghKey()) {
+  const h = { Accept: "application/vnd.github+json" }; if (key) h.Authorization = "Bearer " + key; if (opt.body) h["Content-Type"] = "application/json";
+  let r; try { r = await fetch(API + path, { ...opt, headers: h, cache: "no-store" }); }
+  catch { throw new Error("GitHub can't be reached from this device right now. Editing and Versions need the internet (the kitchen tablet has none)."); }
+  if (r.ok) return r.json();
+  const j = await r.json().catch(() => ({})), m = j.message || "";
+  if (r.status === 401) throw new Error("GitHub didn't accept the key saved on this device. Tap “Editing key” and set it again.");
+  if (/rate limit/i.test(m)) throw new Error("GitHub says too many requests from here. Try again in a few minutes.");
+  if (r.status === 409) throw new Error("Someone saved this recipe at the same moment. Open it again and redo the change.");
+  if (r.status === 403 || r.status === 404) throw new Error("The key on this device can't save to the recipes. It needs Contents: Read and write on the recipes- repository.");
+  throw new Error(`GitHub said ${r.status}${m ? ": " + m : ""}.`);
+}
+// Saves one file. If it changed somewhere else since it was opened, asks first (the other version stays in Versions).
+async function saveFile(path, text, message, base) {
+  const cur = await gh(`/contents/${encPath(path)}?ref=main`), remote = unb64(cur.content);
+  if (remote === text) return false;
+  if (base != null && remote !== base && !confirm("This recipe was changed somewhere else since you opened it. Save yours over it? The other version stays in Versions.")) throw new Error("Not saved.");
+  await gh(`/contents/${encPath(path)}`, { method: "PUT", body: JSON.stringify({ message, content: b64(text), sha: cur.sha, branch: "main" }) });
+  store.set("~pending:" + path, { text, at: Date.now() }); store.set("~file:" + path, text);
+  return true;
+}
+// The recipe's own line in the README index follows a new title.
+async function renameInIndex(entry, title) {
+  if (title === entry.name) return;
+  const cur = await gh("/contents/README.md?ref=main"), t = unb64(cur.content);
+  const nt = t.replace(new RegExp("^- \\[[^\\]]*\\]\\(" + reEsc(entry.path) + "\\)", "m"), `- [${title.replace(/[[\]]/g, "")}](${entry.path})`);
+  if (nt !== t) { await gh("/contents/README.md", { method: "PUT", body: JSON.stringify({ message: `Index: ${entry.name} is now ${title}`, content: b64(nt), sha: cur.sha, branch: "main" }) }); store.set("~pending:README.md", { text: nt, at: Date.now() }); }
+  entry.name = title;
+}
+function replaceRecipe(r, md) {
+  const n = load(md, r.entry), i = book.indexOf(r); book[i] = n; byId[n.id] = n;
+  const before = r.items.map(x => x.amt + "|" + x.name).join("\n"), after = n.items.map(x => x.amt + "|" + x.name).join("\n");
+  if (before !== after) store.set(r.id, []);   // ticks are by position, so a changed list starts clean
+  return n;
+}
+
+// The recipe as a form: what the file says, in the order it says it, so saving writes the same Markdown back.
+function toModel(md) {
+  const m = { title: "", about: "", intro: "", facts: [], sections: [] }; let sec = null, part = null;
+  for (const line of md.replace(/\r/g, "").split("\n")) {
+    let x;
+    if (!sec && !m.title && (x = line.match(/^# (.+)/))) m.title = x[1].trim();
+    else if ((x = line.match(/^## (.+)/))) { sec = { name: x[1].trim(), parts: [] }; part = { name: "", lines: [] }; sec.parts.push(part); m.sections.push(sec); }
+    else if (sec && (x = line.match(/^### (.+)/))) { part = { name: x[1].trim(), lines: [] }; sec.parts.push(part); }
+    else if (sec) part.lines.push(line);
+    else if ((x = line.match(/^- \*\*(.+?):\*\*\s*(.*)$/))) m.facts.push({ k: x[1].trim(), v: x[2].trim() });
+    else if (/^>/.test(line)) m.intro += (m.intro ? "\n" : "") + line.replace(/^>\s?/, "");
+    else if (line.trim()) m.about += (m.about ? "\n" : "") + line.trim();
+  }
+  const raw = s => s.parts.map(p => (p.name ? "### " + p.name + "\n" : "") + p.lines.join("\n")).join("\n").trim();
+  m.sections = m.sections.map(s => {
+    if (/^ingredients$/i.test(s.name)) return { kind: "ing", name: s.name, groups: s.parts.map(ingGroup).filter(g => g.name || g.rows.length || g.note || g.extra) };
+    if (/^(method|directions|steps|instructions)$/i.test(s.name)) return { kind: "method", name: s.name, parts: s.parts.map(p => ({ name: p.name, ...stepList(p.lines) })).filter(p => p.name || p.steps.length || p.pre) };
+    if (/^(notes|tips?)$/i.test(s.name)) { const ls = s.parts.flatMap(p => p.lines).filter(l => l.trim()); if (s.parts.length === 1 && ls.every(l => /^[-*] /.test(l))) return { kind: "notes", name: s.name, items: ls.map(l => l.slice(2).trim()) }; }
+    return { kind: "text", name: s.name, body: raw(s) };
+  });
+  return m;
+}
+function ingGroup(p) {
+  const g = { name: p.name, style: "table", head: null, rows: [], note: "", extra: "" }; let tl = 0;
+  for (const l of p.lines) {
+    if (/^\|/.test(l)) { if (++tl <= 2) { g.head = (g.head || []).concat(l); continue; } const c = l.split("|").slice(1, -1).map(x => x.trim()); g.rows.push({ amt: c.length > 1 ? c[0] : "", name: c.length > 1 ? c.slice(1).join(" | ") : (c[0] || "") }); continue; }
+    tl = 0;
+    if (/^[-*] /.test(l)) { g.style = "bullets"; g.rows.push({ amt: "", name: l.slice(2).trim() }); }
+    else if (/^>/.test(l)) g.note += (g.note ? "\n" : "") + l.replace(/^>\s?/, "");
+    else if (l.trim()) g.extra += (g.extra ? "\n" : "") + l;
+  }
+  return g;
+}
+function stepList(lines) {
+  const steps = []; let pre = "";
+  for (const l of lines) {
+    const x = l.match(/^\d+\.\s+(.*)/);
+    if (x) steps.push(x[1]); else if (l.trim() && steps.length) steps[steps.length - 1] += " " + l.trim(); else if (l.trim()) pre += (pre ? "\n" : "") + l;
+  }
+  return { pre, steps: steps.map(raw => { const x = raw.match(/^\*\*(.+?)\*\*(.*)$/); return x ? { name: x[1], text: x[2].replace(/^ /, ""), sep: x[2].startsWith(" ") || !x[2] ? " " : "" } : { name: "", text: raw, sep: " " }; }) };
+}
+const stepMd = s => s.name.trim() ? `**${s.name.trim()}**${s.text.trim() ? s.sep + s.text.trim() : ""}` : s.text.trim();
+function toMd(m) {
+  const o = ["# " + m.title.trim(), ""];
+  if (m.about.trim()) o.push(m.about.trim(), "");
+  if (m.intro.trim()) o.push(...m.intro.trim().split("\n").map(l => ("> " + l).trimEnd()), "");
+  const facts = m.facts.filter(f => f.k.trim());
+  if (facts.length) o.push(...facts.map(f => `- **${f.k.trim()}:** ${f.v.trim()}`.trimEnd()), "");
+  for (const s of m.sections) {
+    if (!s.name.trim()) continue;
+    o.push("## " + s.name.trim(), "");
+    if (s.kind === "ing") for (const g of s.groups) {
+      if (g.name.trim()) o.push("### " + g.name.trim(), "");
+      const rows = g.rows.filter(r => (r.amt + r.name).trim());
+      if (g.style === "bullets") rows.forEach(r => o.push("- " + [r.amt.trim(), r.name.trim()].filter(Boolean).join(" ")));
+      else if (rows.length) o.push(...(g.head || ["| Amount | Ingredient |", "|---|---|"]), ...rows.map(r => `| ${r.amt.trim()} | ${r.name.trim()} |`));
+      if (rows.length) o.push("");
+      if (g.note.trim()) o.push(...g.note.trim().split("\n").map(l => ("> " + l).trimEnd()), "");
+      if (g.extra.trim()) o.push(g.extra.trim(), "");
+    }
+    else if (s.kind === "method") for (const p of s.parts) {
+      if (p.name.trim()) o.push("### " + p.name.trim(), "");
+      if (p.pre.trim()) o.push(p.pre.trim(), "");
+      const st = p.steps.filter(x => (x.name + x.text).trim()); st.forEach((x, i) => o.push(`${i + 1}. ${stepMd(x)}`)); if (st.length) o.push("");
+    }
+    else if (s.kind === "notes") { const it = s.items.filter(x => x.trim()); it.forEach(x => o.push("- " + x.trim())); if (it.length) o.push(""); }
+    else if (s.body.trim()) o.push(s.body.trim(), "");
+  }
+  return o.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd() + "\n";
+}
+const getP = (o, p) => p ? p.split(".").reduce((a, k) => a[k], o) : o;
+
+function keyCard(after) {
+  return `<div class="ecard" id="keycard"><h2>${icon("key")} Editing key for this device</h2>
+    <p style="margin:0 0 10px">Saving goes to your recipes on GitHub, so each device you edit from needs a GitHub key once. It stays on this device only.</p>
+    <ol style="margin:0 0 12px;padding-left:20px;line-height:1.7">
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> (signed in to GitHub).</li>
+      <li>Token name: <b>Recipe Box</b>. Expiration: the longest it offers.</li>
+      <li>Repository access: <b>Only select repositories</b>, then pick <b>recipes-</b>.</li>
+      <li>Permissions, Repository permissions: <b>Contents</b>, set to <b>Read and write</b>.</li>
+      <li><b>Generate token</b>, copy it, and paste it here.</li></ol>
+    <div style="display:flex;gap:8px"><input type="text" id="keyin" placeholder="github_pat_…" autocomplete="off" spellcheck="false"><button class="ib go" id="keysave">Save key</button></div>
+    ${ghKey() ? `<p class="hint">A key is saved on this device. <button class="linkbtn" id="keyforget">Forget it</button></p>` : ""}
+    <div id="keymsg"></div></div>`;
+}
+function bindKeyCard(done) {
+  $("#keysave").onclick = async () => {
+    const k = $("#keyin").value.trim(), msg = $("#keymsg"); if (!k) return;
+    msg.innerHTML = `<p class="hint">Checking the key…</p>`;
+    try { await gh("/contents/README.md?ref=main", {}, k); store.set("~ghkey", k); msg.innerHTML = `<div class="msg ok">Key saved on this device.</div>`; setTimeout(done, 700); }
+    catch (e) { msg.innerHTML = `<div class="msg err">${esc(e.message)}</div>`; }
+  };
+  $("#keyforget")?.addEventListener("click", () => { store.set("~ghkey", ""); done(); });
+}
+
+function editRecipe(r) {
+  document.title = "Editing · " + r.title; hidePop();
+  let m = toModel(r.md), mode = "form", dirty = false;
+  app.innerHTML = `
+    <header class="bar lined"><a class="ib plain" href="#${r.id}" id="cancel">${icon("x")} <span>Cancel</span></a><span class="title always">Editing ${esc(r.title)}</span>
+      <button class="ib plain" id="keybtn">${icon("key")} <span class="hide-s">Editing key</span></button></header>
+    <div class="wrap ed"><div id="keyslot"></div>
+      <div class="seg tabs"><button data-tab="form" class="on">Form</button><button data-tab="text">Markdown</button></div>
+      <div id="edbody"></div>
+      <div id="edmsg"></div>
+      <div class="savebar"><input type="text" id="why" placeholder="What did you change? (optional, shows in Versions)"><button class="ib go" id="save">${icon("check")} Save</button></div>
+    </div>`;
+  const body = $("#edbody"), slot = $("#keyslot");
+  const showKey = () => { slot.innerHTML = keyCard(); bindKeyCard(() => { slot.innerHTML = ""; }); slot.scrollIntoView({ block: "start" }); };
+  if (!ghKey()) showKey();
+  $("#keybtn").onclick = () => slot.innerHTML ? (slot.innerHTML = "") : showKey();
+  $("#cancel").onclick = e => { if (dirty && !confirm("Leave without saving your changes?")) e.preventDefault(); };
+  const inp = (f, v, ph = "", cls = "") => `<input type="text" data-f="${f}" value="${esc(v)}" placeholder="${esc(ph)}"${cls ? ` class="${cls}"` : ""}>`;
+  const ta = (f, v, ph = "", rows = 3) => `<textarea data-f="${f}" rows="${rows}" placeholder="${esc(ph)}">${esc(v)}</textarea>`;
+  const mv = (p, i, n) => `<div class="mv"><button data-a="up" data-p="${p}" data-i="${i}" aria-label="Move up"${i ? "" : " disabled"}>${icon("up")}</button><button data-a="down" data-p="${p}" data-i="${i}" aria-label="Move down"${i < n - 1 ? "" : " disabled"}>${icon("down")}</button><button class="del" data-a="del" data-p="${p}" data-i="${i}" aria-label="Remove">${icon("x")}</button></div>`;
+  function form() {
+    let h = `<div class="ecard"><h2>About</h2>
+      <label class="fld"><span>Title</span>${inp("title", m.title)}</label>
+      <label class="fld"><span>Description</span>${ta("about", m.about, "One or two lines about the dish", 2)}</label>
+      <label class="fld"><span>Note at the top (optional)</span>${ta("intro", m.intro, "Shown in a box under the description", 2)}</label>
+      <span class="fld"><span>Facts</span></span>
+      ${m.facts.map((f, i) => `<div class="erow fact">${inp(`facts.${i}.k`, f.k, "Serves")}${inp(`facts.${i}.v`, f.v, /^tags$/i.test(f.k) ? "pasta, cheese, baked" : "")}${mv("facts", i, m.facts.length)}</div>`).join("")}
+      <button class="add" data-a="add" data-p="facts">${icon("plus")} Add a fact</button>
+      <p class="hint">Serves, Makes and Time show at the top; Tags are separated by commas and become the filter chips.</p></div>`;
+    m.sections.forEach((s, si) => {
+      const P = `sections.${si}`;
+      if (s.kind === "ing") {
+        h += `<div class="ecard"><h2>Ingredients</h2>` + s.groups.map((g, gi) => { const G = `${P}.groups.${gi}`;
+          return `<div class="egroup"><div class="gh">${inp(`${G}.name`, g.name, "Group name, like Sauce (optional)")}${mv(`${P}.groups`, gi, s.groups.length)}</div>
+            ${g.rows.map((r, ri) => g.style === "bullets"
+              ? `<div class="erow one">${inp(`${G}.rows.${ri}.name`, r.name, "1 lb mushrooms, sliced")}${mv(`${G}.rows`, ri, g.rows.length)}</div>`
+              : `<div class="erow">${inp(`${G}.rows.${ri}.amt`, r.amt, "Amount")}${inp(`${G}.rows.${ri}.name`, r.name.replace(/\*\*\(new\)\*\*/g, "(new)"), "Ingredient")}${mv(`${G}.rows`, ri, g.rows.length)}</div>`).join("")}
+            <button class="add" data-a="add" data-p="${G}.rows">${icon("plus")} Add ingredient</button>
+            <label class="fld" style="margin:12px 0 0"><span>Note under this group (optional)</span>${ta(`${G}.note`, g.note, "", 2)}</label></div>`; }).join("") +
+          `<button class="add" data-a="add" data-p="${P}.groups">${icon("plus")} Add a group</button><p class="hint">Write <b>(new)</b> after anything to mark it new.</p></div>`;
+      } else if (s.kind === "method") {
+        h += `<div class="ecard"><h2>Method</h2>` + s.parts.map((p, pi) => { const Q = `${P}.parts.${pi}`;
+          return `${s.parts.length > 1 || p.name ? `<div class="gh" style="display:flex;gap:8px;margin:10px 0">${inp(`${Q}.name`, p.name, "Part name (optional)")}</div>` : ""}` +
+            p.steps.map((x, xi) => `<div class="estep"><span class="n">${xi + 1}</span><div>${inp(`${Q}.steps.${xi}.name`, x.name, "Step name, shown in bold (optional)")}${ta(`${Q}.steps.${xi}.text`, x.text, "What to do", 3)}</div>${mv(`${Q}.steps`, xi, p.steps.length)}</div>`).join("") +
+            `<button class="add" data-a="add" data-p="${Q}.steps">${icon("plus")} Add a step</button>`; }).join("") + `</div>`;
+      } else if (s.kind === "notes") {
+        h += `<div class="ecard"><h2>${inp(`${P}.name`, s.name)}</h2>${s.items.map((x, xi) => `<div class="erow one">${ta(`${P}.items.${xi}`, x, "A tip", 2)}${mv(`${P}.items`, xi, s.items.length)}</div>`).join("")}
+          <button class="add" data-a="add" data-p="${P}.items">${icon("plus")} Add a tip</button></div>`;
+      } else {
+        h += `<div class="ecard"><h2>${inp(`${P}.name`, s.name, "Section title")}${mv("sections", si, m.sections.length)}</h2>${ta(`${P}.body`, s.body, "", Math.min(10, 2 + s.body.split("\n").length))}</div>`;
+      }
+    });
+    if (!m.sections.some(s => s.kind === "ing")) h += `<button class="add" data-a="addsec" data-k="ing">${icon("plus")} Add ingredients</button> `;
+    if (!m.sections.some(s => s.kind === "method")) h += `<button class="add" data-a="addsec" data-k="method">${icon("plus")} Add a method</button> `;
+    if (!m.sections.some(s => s.kind === "notes")) h += `<button class="add" data-a="addsec" data-k="notes">${icon("plus")} Add tips</button> `;
+    h += `<button class="add" data-a="addsec" data-k="text">${icon("plus")} Add a section</button>`;
+    body.innerHTML = h;
+  }
+  // Ingredient names show "(new)" plainly; the file keeps it bold, as it always has.
+  const collect = () => { if (mode === "form") $$("[data-f]", body).forEach(el => { const k = el.dataset.f.split("."), last = k.pop(); let v = el.value;
+    if (/\.rows\.\d+\.name$/.test(el.dataset.f) && $(`[data-f="${el.dataset.f.replace(/name$/, "amt")}"]`, body)) v = v.replace(/\*{0,2}\(new\)\*{0,2}/g, "**(new)**");
+    getP(m, k.join(".") || "")[last] = v; }); };
+  function draw() { if (mode === "form") form(); else body.innerHTML = `<textarea class="mono" id="mdtext" spellcheck="false">${esc(toMd(m))}</textarea><p class="hint">The recipe file itself. Anything you change here shows in the form too.</p>`; }
+  body.addEventListener("input", () => { dirty = true; });
+  body.addEventListener("click", e => {
+    const b = e.target.closest("button[data-a]"); if (!b) return; collect(); dirty = true;
+    const a = b.dataset.a;
+    if (a === "addsec") {
+      const k = b.dataset.k, before = m.sections.findIndex(s => (k === "ing" ? /method|notes|source/i : k === "method" ? /notes|source/i : /source/i).test(s.name));
+      const s = k === "ing" ? { kind: "ing", name: "Ingredients", groups: [{ name: "", style: "table", head: null, rows: [{ amt: "", name: "" }], note: "", extra: "" }] }
+        : k === "method" ? { kind: "method", name: "Method", parts: [{ name: "", pre: "", steps: [{ name: "", text: "", sep: " " }] }] }
+        : k === "notes" ? { kind: "notes", name: "Notes", items: [""] } : { kind: "text", name: "", body: "" };
+      m.sections.splice(before < 0 || k === "text" ? m.sections.length : before, 0, s); draw(); return;
+    }
+    const list = getP(m, b.dataset.p), i = +b.dataset.i;
+    if (a === "add") {
+      const p = b.dataset.p, last = list[list.length - 1];
+      list.push(p === "facts" ? { k: "", v: "" } : /\.rows$/.test(p) ? { amt: "", name: "" } : /\.groups$/.test(p) ? { name: "", style: "table", head: null, rows: [{ amt: "", name: "" }], note: "", extra: "" } : /\.steps$/.test(p) ? { name: "", text: "", sep: " " } : "");
+      draw(); const f = $$(`[data-f^="${p}.${list.length - 1}"]`, body)[0] || $$(`[data-f="${p}.${list.length - 1}"]`, body)[0]; f?.focus(); return;
+    }
+    if (a === "del") list.splice(i, 1);
+    if (a === "up" && i > 0) [list[i - 1], list[i]] = [list[i], list[i - 1]];
+    if (a === "down" && i < list.length - 1) [list[i + 1], list[i]] = [list[i], list[i + 1]];
+    draw();
+  });
+  $$(".tabs button").forEach(t => t.onclick = () => {
+    if (t.dataset.tab === mode) return;
+    if (mode === "form") collect(); else m = toModel($("#mdtext").value);
+    mode = t.dataset.tab; $$(".tabs button").forEach(x => x.classList.toggle("on", x === t)); draw();
+  });
+  draw();
+  $("#save").onclick = async () => {
+    const out = $("#edmsg"), btn = $("#save");
+    if (mode === "form") collect(); else m = toModel($("#mdtext").value);
+    const md = toMd(m), title = m.title.trim();
+    if (!title) { out.innerHTML = `<div class="msg err">The recipe needs a title.</div>`; return; }
+    if (!ghKey()) { showKey(); out.innerHTML = `<div class="msg err">Set the editing key first, then tap Save again.</div>`; return; }
+    btn.disabled = true; out.innerHTML = `<p class="hint">Saving…</p>`;
+    try {
+      const why = $("#why").value.trim();
+      const changed = await saveFile(r.path, md, `Recipe Box edit: ${title}${why ? " – " + why : ""}`, r.md);
+      await renameInIndex(r.entry, title);
+      const n = replaceRecipe(r, md); dirty = false;
+      store.set("~flash:" + n.id, changed ? "Saved. Phones see it right away; the kitchen tablet within about 10 minutes." : "Nothing had changed, so there was nothing to save.");
+      location.hash = n.id;
+    } catch (e) { out.innerHTML = `<div class="msg err">${esc(e.message)}</div>`; btn.disabled = false; }
+  };
+}
+
+// ---------- versions: every save of the recipe, from GitHub's history ----------
+const verCache = {}, rawCache = {};
+async function rawAt(sha, path) { const k = sha + ":" + path; if (rawCache[k] == null) { let r; try { r = await fetch(`https://raw.githubusercontent.com/${REPO}/${sha}/${encPath(path)}`); } catch { throw new Error("GitHub can't be reached from this device right now."); } if (!r.ok) throw new Error("That version couldn't be read (" + r.status + ")."); rawCache[k] = (await r.text()).replace(/\r/g, ""); } return rawCache[k]; }
+function diffLines(a, b) {
+  a = a.split("\n"); b = b.split("\n"); const n = a.length, m = b.length, L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const o = []; let i = 0, j = 0;
+  while (i < n && j < m) { if (a[i] === b[j]) { o.push([" ", a[i++]]); j++; } else if (L[i + 1][j] >= L[i][j + 1]) o.push(["-", a[i++]]); else o.push(["+", b[j++]]); }
+  while (i < n) o.push(["-", a[i++]]); while (j < m) o.push(["+", b[j++]]);
+  return o;
+}
+function diffHtml(a, b) {
+  const d = diffLines(a, b), keep = d.map((x, i) => x[0] !== " " || [-1, 1].some(k => d[i + k] && d[i + k][0] !== " "));
+  if (!d.some(x => x[0] !== " ")) return `<p class="hint">No changes to the text.</p>`;
+  let h = "", gap = false;
+  d.forEach((x, i) => { if (!keep[i]) { if (!gap) h += `<div class="gap">⋯</div>`; gap = true; return; } gap = false; if (x[1].trim() === "" && x[0] === " ") return; h += `<div class="${x[0] === "+" ? "a" : x[0] === "-" ? "r" : ""}">${esc(x[1].replace(/\*\*/g, "")) || " "}</div>`; });
+  return `<div class="diff">${h}</div>`;
+}
+const when = iso => new Date(iso).toLocaleString(undefined, { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
+async function versions(r, sha) {
+  document.title = "Versions · " + r.title; hidePop();
+  app.innerHTML = `<header class="bar lined"><a class="ib plain" href="#${r.id}">${icon("back")} <span>${esc(r.title)}</span></a><span class="title always">Versions</span></header>
+    <div class="wrap"><div class="hero" style="padding-bottom:0"><div class="cat">Versions</div><h1 style="font-size:2rem">${esc(r.title)}</h1>
+      <p class="about">Every save is kept. Pick one to see what it changed, or bring it back.</p></div><div id="vbody"><p class="empty">Loading the history…</p></div></div>`;
+  const vb = $("#vbody");
+  try {
+    if (!verCache[r.path]) verCache[r.path] = (await gh(`/commits?path=${encodeURIComponent(r.path)}&sha=main&per_page=100`)).map(c => ({ sha: c.sha, date: c.commit.author.date, msg: c.commit.message.split("\n")[0] }));
+  } catch (e) { vb.innerHTML = `<div class="msg err">${esc(e.message)}</div>`; return; }
+  const list = verCache[r.path]; if (!list.length) { vb.innerHTML = `<p class="empty">No saved versions yet.</p>`; return; }
+  const i = Math.max(0, list.findIndex(v => v.sha === sha)), v = list[i];
+  vb.innerHTML = `<div class="vsplit" style="margin-top:18px"><ul class="vlist">${list.map((x, k) => `<li><a href="#${r.id}/versions/${x.sha}" class="${k === i ? "on" : ""}"><span class="d">${esc(when(x.date))}</span><span class="t">${esc(x.msg)}${k === 0 ? `<span class="cur">Now</span>` : ""}</span></a></li>`).join("")}</ul>
+    <div id="vdet"><p class="hint">Loading that version…</p></div></div>`;
+  const det = $("#vdet");
+  try {
+    const text = await rawAt(v.sha, r.path), prev = list[i + 1] ? await rawAt(list[i + 1].sha, r.path) : "";
+    det.innerHTML = `<h2 style="font-size:1.3rem">${esc(v.msg)}</h2><p class="hint" style="margin-top:4px">${esc(when(v.date))}${i === 0 ? " · this is the recipe as it is now" : ""}</p>
+      ${i > 0 ? `<div class="tools"><button class="ib go" id="restore">${icon("history")} Bring this version back</button></div>` : ""}
+      <div class="seg" style="margin:18px 0 0"><button data-d="this" class="on">${list[i + 1] ? "What this save changed" : "First version"}</button>${i > 0 ? `<button data-d="now">Compared with now</button>` : ""}</div>
+      <div id="dbox"></div><div id="vmsg"></div>`;
+    const show = k => { $("#dbox").innerHTML = k === "now" ? diffHtml(r.md, text).replace('<div class="diff">', '<p class="hint">Red is in the recipe now; green is what this version had.</p><div class="diff">') : list[i + 1] ? diffHtml(prev, text) : `<div class="diff">${text.split("\n").map(l => `<div>${esc(l) || " "}</div>`).join("")}</div>`; $$("[data-d]").forEach(b => b.classList.toggle("on", b.dataset.d === k)); };
+    $$("[data-d]").forEach(b => b.onclick = () => show(b.dataset.d)); show("this");
+    $("#restore")?.addEventListener("click", async e => {
+      const out = $("#vmsg");
+      if (!ghKey()) { out.innerHTML = keyCard(); bindKeyCard(() => { out.innerHTML = `<div class="msg ok">Key saved. Tap “Bring this version back” again.</div>`; }); return; }
+      if (!confirm(`Bring back the version from ${when(v.date)}? The recipe as it is now stays in Versions too.`)) return;
+      e.currentTarget.disabled = true; out.innerHTML = `<p class="hint">Saving…</p>`;
+      try {
+        const title = (text.match(/^# (.+)/m) || [, r.title])[1].trim();
+        await saveFile(r.path, text, `Recipe Box: ${r.title} back to the version of ${when(v.date)}`, r.md);
+        await renameInIndex(r.entry, title);
+        const n = replaceRecipe(r, text); delete verCache[r.path];
+        store.set("~flash:" + n.id, "That version is back. Phones see it right away; the kitchen tablet within about 10 minutes.");
+        location.hash = n.id;
+      } catch (err) { out.innerHTML = `<div class="msg err">${esc(err.message)}</div>`; e.currentTarget.disabled = false; }
+    });
+  } catch (e) { det.innerHTML = `<div class="msg err">${esc(e.message)}</div>`; }
 }
 
 // ---------- Home screen button: phones only, and not once it's installed ----------
